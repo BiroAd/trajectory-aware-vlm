@@ -113,7 +113,9 @@ Biases with your own key from `WANDB_API_KEY`. The thesis runs used four NVIDIA 
 ## Training
 
 The [reproduction guide](docs/vision_llm_lora_reproduce.md) gives every command and flag of the four stages, as plain
-commands for one machine and as the SLURM scripts of the thesis runs. In short:
+commands for one machine and as the SLURM scripts of the thesis runs. All settings of the final model (backbone, LoRA,
+new modules, loss weights, learning rates, batch sizes, compute) are summarized in
+[docs/configuration.md](docs/configuration.md). In short:
 
 1. Cache the training features and the metric caches (guide, section 5).
 2. Score all 16,384 candidates of every navtrain scene with the PDM scorer
