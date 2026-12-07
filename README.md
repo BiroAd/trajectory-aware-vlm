@@ -82,7 +82,8 @@ with published methods, the ablations and the analysis of the selection rules ar
 **Sub-scores.** [docs/results.md](docs/results.md) lists every sub-score behind these numbers: the final model per run,
 and every model variant of the thesis (training stages and selection rules) on navtest with the PDMS of NAVSIM v1, on
 navtest with the EPDMS of NAVSIM v2, and on both stages of navhard. It also has the per-class map quality of the
-auxiliary decoder and the inference speed at every batch size.
+auxiliary decoder and the inference speed at every batch size. [docs/comparison.md](docs/comparison.md) has the complete
+comparison tables with published methods on navtest (PDMS and EPDMS) and navhard, of which the thesis keeps a selection.
 
 ## Data and weights
 
