@@ -79,6 +79,11 @@ the 256 best predicted candidates with the consistency rule.
 The planner needs 195 ms per scene with the policy alone and 370 ms with the scorer, on one NVIDIA A100. The comparison
 with published methods, the ablations and the analysis of the selection rules are in the thesis.
 
+**Sub-scores.** [docs/results.md](docs/results.md) lists every sub-score behind these numbers: the final model per run,
+and every model variant of the thesis (training stages and selection rules) on navtest with the PDMS of NAVSIM v1, on
+navtest with the EPDMS of NAVSIM v2, and on both stages of navhard. It also has the per-class map quality of the
+auxiliary decoder and the inference speed at every batch size.
+
 ## Data and weights
 
 Download the NAVSIM data as described in [docs/install.md](docs/install.md). The pipeline needs navtrain, navtest,

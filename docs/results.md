@@ -1,0 +1,183 @@
+# Detailed results
+
+This page lists the sub-scores behind the results of the thesis, for every model variant, on navtest with the PDMS of
+NAVSIM v1, on navtest with the EPDMS of NAVSIM v2, and on navhard. All values are in percent. The thesis keeps only the
+final model and the comparison with other methods. Scores are computed with the NAVSIM devkit 2.1.2 plus its fix of the
+human filter, which equals devkit 2.2 (see the thesis, Section 6.1).
+
+Abbreviations: NC no at-fault collision, DAC drivable area compliance, DDC driving direction compliance, TLC traffic
+light compliance, EP ego progress, TTC time to collision, LK lane keeping, HC history comfort, EC extended comfort,
+C the comfort term of NAVSIM v1. Zero is the share of scenes scored zero.
+
+How to read the variant tables. From the second stage on, every value is the mean of the four full runs of the
+pipeline. The first stage, the imitation-only model and the human driver are single runs. The rows of the second stage
+are named after the losses that trained it. The score heads stay frozen after the second stage, so their row in the
+fourth stage repeats the second stage. Each rule uses the score heads of its own start model as the scorer. The rows
+marked "no aux." belong to the pipeline trained without the auxiliary losses.
+
+## Final model
+
+Mean ± standard deviation of the four full runs, followed by the four runs. Selection rule on navtest: the mixture of
+policy and score heads (PDMS), and the mixture with the consistency rule (EPDMS). On navhard: the shortlist of 256
+candidates with the consistency rule.
+
+### navtest, PDMS (NAVSIM v1)
+
+| Metric | Mean ± SD | Run 1 | Run 2 | Run 3 | Run 4 |
+|---|---|---|---|---|---|
+| NC | 98.1 ± 0.1 | 98.2 | 98.0 | 98.1 | 98.2 |
+| DAC | 98.6 ± 0.1 | 98.5 | 98.6 | 98.5 | 98.6 |
+| TTC | 97.5 ± 0.1 | 97.5 | 97.5 | 97.5 | 97.4 |
+| EP | 89.0 ± 0.1 | 88.9 | 89.0 | 89.1 | 89.0 |
+| C (v1 comfort) | 99.1 ± 0.1 | 99.1 | 98.9 | 99.0 | 99.1 |
+| PDMS | 91.8 ± 0.1 | 91.8 | 91.8 | 91.8 | 91.9 |
+
+The logged human trajectory scores 94.7 with this computation (94.8 in the NAVSIM paper).
+
+### navtest, EPDMS (NAVSIM v2) and navhard
+
+| Metric | navtest | Human driver | navhard stage 1 | navhard stage 2 |
+|---|---|---|---|---|
+| NC | 98.1 ± 0.1 | 100.0 | 95.2 ± 0.2 | 86.2 ± 0.6 |
+| DAC | 98.3 ± 0.1 | 100.0 | 94.6 ± 0.2 | 86.3 ± 0.8 |
+| DDC | 99.4 ± 0.0 | 99.8 | 99.6 ± 0.2 | 92.3 ± 0.6 |
+| TLC | 99.9 ± 0.0 | 100.0 | 99.8 ± 0.2 | 98.3 ± 0.1 |
+| EP | 88.8 ± 0.1 | 87.4 | 76.2 ± 0.6 | 75.6 ± 0.5 |
+| TTC | 97.5 ± 0.1 | 100.0 | 94.8 ± 0.4 | 84.5 ± 0.8 |
+| LK | 95.4 ± 0.1 | 100.0 | 94.1 ± 0.3 | 54.3 ± 1.3 |
+| HC | 98.2 ± 0.0 | 98.1 | 96.6 ± 0.2 | 95.9 ± 0.7 |
+| EC | 91.3 ± 0.4 | 90.1 | 76.9 ± 1.1 | 78.2 ± 1.8 |
+| Score | 90.6 ± 0.2 | 94.5 | 78.6 ± 0.5 | 54.6 ± 0.6 |
+| Combined navhard EPDMS | | | 43.5 ± 0.7 | |
+
+With the human filter left out of the score, as in devkit 2.0 to 2.1.2, the navtest EPDMS of the final model is
+87.3 ± 0.2 and that of the human driver 90.3.
+
+## Model variants
+
+### navtest, PDMS (NAVSIM v1)
+
+For the PDMS, the score heads and the rules based on them combine the predicted sub-scores with the weights of the
+PDMS instead of those of the EPDMS. The PDMS has no extended comfort, so the final rule on this score is the mixture.
+
+| Stage | Rule | PDMS | NC | DAC | TTC | EP | C | Zero |
+|---|---|---|---|---|---|---|---|---|
+| Human | Logged | 94.7 | 100.0 | 100.0 | 100.0 | 87.4 | 99.6 | 0.0 |
+| 1 | Policy | 78.8 | 96.1 | 86.6 | 95.0 | 87.0 | 99.8 | 16.2 |
+|  | Score heads | 81.2 | 97.8 | 93.5 | 96.5 | 79.2 | 86.5 | 8.3 |
+| 2 | Imitation, policy | 80.4 | 96.6 | 87.8 | 95.7 | 87.3 | 99.8 | 14.7 |
+|  | Scores, heads | 87.2 | 96.8 | 97.3 | 95.8 | 86.9 | 90.9 | 5.7 |
+|  | Scores and aux., heads | 87.9 | 96.8 | 97.8 | 95.9 | 87.5 | 91.2 | 5.2 |
+| 3 | Policy | 86.2 | 97.3 | 93.8 | 96.4 | 87.3 | 99.9 | 8.5 |
+|  | Shortlist | 89.3 | 97.4 | 97.4 | 96.7 | 87.2 | 98.7 | 5.0 |
+| 4 | Policy | 91.5 | 97.9 | 98.2 | 97.3 | 89.3 | 99.1 | 3.8 |
+|  | Score heads | 87.9 | 96.8 | 97.8 | 95.9 | 87.5 | 91.2 | 5.2 |
+|  | Shortlist | 91.0 | 97.8 | 98.6 | 97.2 | 88.0 | 98.0 | 3.5 |
+|  | Mixture | 91.8 | 98.1 | 98.6 | 97.5 | 89.0 | 99.1 | 3.2 |
+|  | Policy + consistency | 91.2 | 97.9 | 97.9 | 97.3 | 89.3 | 99.1 | 4.1 |
+|  | Score heads + consistency | 87.1 | 97.0 | 98.3 | 96.2 | 84.5 | 89.5 | 4.6 |
+|  | Shortlist + consistency | 90.3 | 97.8 | 98.6 | 97.2 | 86.4 | 97.2 | 3.5 |
+|  | Mixture + consistency | 91.5 | 98.1 | 98.3 | 97.5 | 88.8 | 99.0 | 3.5 |
+| 4, no aux. | Mixture | 90.7 | 97.7 | 97.9 | 97.1 | 88.6 | 99.3 | 4.3 |
+
+### navtest, EPDMS (NAVSIM v2)
+
+| Stage | Rule | EPDMS | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC | Zero |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Human | Logged | 94.5 | 100.0 | 100.0 | 99.8 | 100.0 | 87.4 | 100.0 | 100.0 | 98.1 | 90.1 | 0.0 |
+| 1 | Policy | 76.9 | 96.1 | 86.6 | 97.2 | 99.7 | 87.0 | 95.0 | 93.3 | 98.3 | 80.5 | 16.9 |
+|  | Score heads | 75.6 | 98.2 | 95.1 | 99.3 | 99.8 | 74.6 | 96.8 | 91.9 | 96.7 | 14.7 | 6.8 |
+| 2 | Imitation, policy | 78.5 | 96.6 | 87.8 | 97.9 | 99.8 | 87.3 | 95.7 | 94.2 | 98.2 | 81.1 | 15.3 |
+|  | Scores, heads | 80.4 | 97.1 | 97.8 | 99.4 | 99.8 | 83.9 | 96.1 | 93.2 | 97.7 | 21.1 | 5.2 |
+|  | Scores and aux., heads | 81.2 | 97.1 | 98.2 | 99.5 | 99.8 | 84.7 | 96.2 | 93.4 | 97.8 | 22.7 | 4.8 |
+| 3 | Policy | 84.3 | 97.3 | 93.8 | 98.6 | 99.8 | 87.3 | 96.4 | 95.3 | 98.3 | 81.0 | 9.0 |
+|  | Shortlist | 86.7 | 97.6 | 97.6 | 99.3 | 99.8 | 85.7 | 96.9 | 94.3 | 98.0 | 74.9 | 4.9 |
+| 4 | Policy | 89.1 | 97.9 | 98.2 | 99.4 | 99.9 | 89.3 | 97.3 | 95.6 | 98.2 | 76.9 | 4.0 |
+|  | Score heads | 81.2 | 97.1 | 98.2 | 99.5 | 99.8 | 84.7 | 96.2 | 93.4 | 97.8 | 22.7 | 4.8 |
+|  | Shortlist | 88.2 | 97.9 | 98.7 | 99.5 | 99.9 | 86.8 | 97.2 | 94.8 | 98.0 | 72.2 | 3.5 |
+|  | Mixture | 89.4 | 98.1 | 98.5 | 99.4 | 99.9 | 88.8 | 97.5 | 95.4 | 98.2 | 76.8 | 3.5 |
+|  | Policy + consistency | 90.2 | 97.9 | 97.9 | 99.3 | 99.9 | 89.3 | 97.3 | 95.6 | 98.2 | 91.1 | 4.4 |
+|  | Score heads + consistency | 84.7 | 97.0 | 98.3 | 99.5 | 99.8 | 84.5 | 96.2 | 93.5 | 97.9 | 58.9 | 4.8 |
+|  | Shortlist + consistency | 89.4 | 97.8 | 98.6 | 99.6 | 99.9 | 86.4 | 97.2 | 94.8 | 98.0 | 86.2 | 3.6 |
+|  | Mixture + consistency | 90.6 | 98.1 | 98.3 | 99.4 | 99.9 | 88.8 | 97.5 | 95.4 | 98.2 | 91.3 | 3.7 |
+| 4, no aux. | Mixture + consistency | 89.4 | 97.7 | 97.6 | 99.3 | 99.9 | 88.4 | 97.0 | 94.9 | 98.3 | 91.9 | 4.8 |
+
+### navhard, two-stage EPDMS
+
+The combined EPDMS is the mean over scene groups of the product of the two stage scores. The human driver has no navhard reference,
+since the synthetic scenes have no logged future.
+
+Stage one, real scenes:
+
+| Stage | Rule | Combined EPDMS | Stage-1 score | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Policy | 17.0 | 54.4 | 94.2 | 66.2 | 94.4 | 99.6 | 83.4 | 91.8 | 87.1 | 97.6 | 71.6 |
+|  | Score heads | 26.4 | 63.7 | 97.7 | 87.6 | 98.9 | 100.0 | 64.8 | 96.9 | 90.7 | 95.1 | 9.8 |
+| 2 | Imitation, policy | 18.9 | 58.6 | 94.7 | 71.1 | 96.4 | 99.3 | 83.3 | 93.3 | 89.3 | 97.8 | 67.1 |
+|  | Scores, heads | 34.4 | 69.8 | 95.5 | 94.5 | 99.2 | 99.9 | 71.8 | 95.3 | 93.1 | 96.2 | 12.8 |
+|  | Scores and aux., heads | 36.0 | 69.9 | 94.4 | 95.0 | 99.2 | 99.8 | 73.2 | 94.4 | 94.0 | 96.5 | 14.3 |
+| 3 | Policy | 25.7 | 66.6 | 94.3 | 80.8 | 96.2 | 99.6 | 84.0 | 93.3 | 92.5 | 97.6 | 68.5 |
+|  | Shortlist | 37.2 | 73.6 | 95.4 | 91.6 | 99.2 | 99.8 | 77.3 | 95.2 | 93.3 | 96.7 | 55.2 |
+| 4 | Policy | 36.5 | 76.0 | 94.9 | 92.7 | 98.9 | 99.8 | 80.9 | 94.4 | 94.3 | 97.4 | 60.5 |
+|  | Score heads | 36.0 | 69.9 | 94.4 | 95.0 | 99.2 | 99.8 | 73.2 | 94.4 | 94.0 | 96.5 | 14.3 |
+|  | Shortlist | 40.5 | 76.3 | 95.1 | 95.2 | 99.6 | 99.8 | 76.4 | 94.8 | 94.3 | 96.6 | 51.4 |
+|  | Mixture | 39.3 | 77.6 | 95.1 | 94.6 | 99.2 | 99.8 | 79.7 | 94.7 | 94.2 | 97.4 | 60.5 |
+|  | Policy + consistency | 39.5 | 78.3 | 95.1 | 91.8 | 98.9 | 99.8 | 80.9 | 94.6 | 94.1 | 97.4 | 85.9 |
+|  | Score heads + consistency | 39.0 | 72.7 | 94.6 | 94.7 | 99.2 | 99.8 | 73.3 | 94.5 | 93.8 | 96.5 | 41.5 |
+|  | Shortlist + consistency | 43.5 | 78.6 | 95.2 | 94.5 | 99.6 | 99.8 | 76.2 | 94.8 | 94.1 | 96.6 | 76.9 |
+|  | Mixture + consistency | 41.9 | 80.2 | 95.3 | 94.0 | 99.2 | 99.8 | 79.7 | 94.9 | 94.4 | 97.4 | 87.0 |
+| 4, no aux. | Shortlist + consistency | 41.9 | 77.4 | 95.7 | 93.7 | 99.2 | 100.0 | 75.4 | 95.5 | 93.5 | 96.4 | 74.6 |
+
+Stage two, synthetic scenes:
+
+| Stage | Rule | Stage-2 score | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Policy | 30.2 | 75.1 | 57.3 | 76.7 | 97.9 | 84.1 | 73.7 | 45.2 | 95.7 | 66.6 |
+|  | Score heads | 40.4 | 87.6 | 73.8 | 89.1 | 98.6 | 66.9 | 85.8 | 50.5 | 94.9 | 13.2 |
+| 2 | Imitation, policy | 32.2 | 76.7 | 59.5 | 77.0 | 98.5 | 84.2 | 74.8 | 44.6 | 96.0 | 65.6 |
+|  | Scores, heads | 48.4 | 87.5 | 84.0 | 92.5 | 98.5 | 72.3 | 85.8 | 53.4 | 94.7 | 17.8 |
+|  | Scores and aux., heads | 50.2 | 88.1 | 86.3 | 92.4 | 98.3 | 73.4 | 86.8 | 53.5 | 95.3 | 17.3 |
+| 3 | Policy | 38.2 | 79.7 | 70.4 | 83.7 | 98.3 | 84.7 | 77.0 | 46.2 | 96.0 | 61.5 |
+|  | Shortlist | 50.1 | 85.5 | 83.2 | 91.1 | 98.4 | 76.1 | 83.7 | 53.0 | 95.9 | 60.1 |
+| 4 | Policy | 47.5 | 82.7 | 81.5 | 89.7 | 98.5 | 82.8 | 79.6 | 47.7 | 95.6 | 58.2 |
+|  | Score heads | 50.2 | 88.1 | 86.3 | 92.4 | 98.3 | 73.4 | 86.8 | 53.5 | 95.3 | 17.3 |
+|  | Shortlist | 52.4 | 85.9 | 85.6 | 92.1 | 98.4 | 76.0 | 84.1 | 53.5 | 96.1 | 56.2 |
+|  | Mixture | 50.0 | 83.0 | 84.3 | 90.8 | 98.3 | 80.3 | 81.1 | 48.9 | 95.9 | 60.7 |
+|  | Policy + consistency | 50.0 | 82.3 | 81.8 | 89.7 | 98.4 | 82.8 | 79.6 | 47.5 | 96.0 | 85.6 |
+|  | Score heads + consistency | 52.3 | 87.8 | 86.5 | 91.9 | 98.2 | 73.5 | 86.4 | 53.9 | 95.2 | 40.8 |
+|  | Shortlist + consistency | 54.6 | 86.1 | 86.3 | 92.3 | 98.4 | 75.6 | 84.5 | 54.3 | 95.8 | 78.2 |
+|  | Mixture + consistency | 51.9 | 82.9 | 84.0 | 90.9 | 98.1 | 80.7 | 81.2 | 49.1 | 95.7 | 86.2 |
+| 4, no aux. | Shortlist + consistency | 53.3 | 86.1 | 85.3 | 91.7 | 98.4 | 73.6 | 84.7 | 53.7 | 95.4 | 78.8 |
+
+## Auxiliary decoder
+
+Quality of the maps of the frozen auxiliary decoder of the second stage on 3,000 validation scenes, read from its own
+backbone, from the backbone after reinforcement learning, and from the second-stage backbone trained without the
+auxiliary losses (a lower bound, since the decoder never saw these features).
+
+| Metric | Own backbone | After RL | Without auxiliary losses |
+|---|---|---|---|
+| Mean IoU of the semantic map | 0.228 | 0.196 | 0.108 |
+| IoU of the drivable area | 0.841 | 0.791 | 0.552 |
+| Accuracy of the lane direction | 0.865 | 0.821 | 0.513 |
+| IoU of road | 0.676 | 0.635 | 0.453 |
+| IoU of walkway | 0.459 | 0.374 | 0.141 |
+| IoU of lane centerline | 0.050 | 0.037 | 0.007 |
+| IoU of static objects | 0.000 | 0.000 | 0.000 |
+| IoU of vehicles | 0.184 | 0.131 | 0.041 |
+| IoU of pedestrians | 0.002 | 0.001 | 0.005 |
+
+## Inference speed
+
+One forward pass on one NVIDIA A100 40 GB in bfloat16, with real validation inputs (10 warm-up and 50 timed
+iterations).
+
+| Batch size | Latency per batch | Scenes per second | Peak memory |
+|---|---|---|---|
+| 1 | 175 ms | 5.7 | 9.2 GB |
+| 2 | 178 ms | 11.2 | 9.2 GB |
+| 4 | 204 ms | 19.6 | 9.4 GB |
+| 8 | 379 ms | 21.1 | 9.7 GB |
+| 16 | 736 ms | 21.7 | 10.3 GB |
+| 32 | 1.41 s | 22.7 | 11.4 GB |
+| 64 | 2.74 s | 23.3 | 13.8 GB |
