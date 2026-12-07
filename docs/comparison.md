@@ -16,9 +16,9 @@ ActWorld-JEPA and DriveTTO selected their final configuration on the test scenes
 The PDMS of this work is computed from the same simulation as the EPDMS, with the comfort term of NAVSIM v1. With this
 computation, the logged human trajectory scores 94.7, against 94.8 in the NAVSIM paper.
 
-The methods are grouped by their approach. The last group contains methods that use additional training data,
-optimization at test time (Centaur adapts its weights to each scene, TOAD and DriveTTO search around the first plan), or
-reinforcement learning in simulation. Several planners of the other groups also pretrain on other driving datasets, for
+The methods are grouped by their approach. The last group contains methods that use additional data or computation at
+test time, namely additional real or synthetic scenes, experience from reinforcement learning in a simulator, or training
+and search at test time (Centaur adapts its weights to each scene, TOAD and DriveTTO search around the first plan). Several planners of the other groups also pretrain on other driving datasets, for
 example AutoVLA, Qwen-Drive-1.0, DriveVLA-W0, Epona and Drive-JEPA. They stay in their group, since this data is part
 of their approach. ChainFlow-VLA reports one model trained on navtrain and one trained on the larger trainval split, and
 the second is listed in the last group. DrivingGPT is left out, since its PDMS is reported on navmini.
@@ -68,7 +68,7 @@ the second is listed in the last group. DrivingGPT is left out, since its PDMS i
 | DriveFine | 98.8 | 99.2 | 96.2 | **100** | 86.9 | 91.8 |
 | ChainFlow-VLA | 98.8 | 98.6 | 96.1 | **100** | 90.8 | 93.6 |
 | AUGUstus | 98.9 | 98.9 | 97.1 | **100** | 91.9 | 94.6 |
-| **Additional data, test-time optimization, or reinforcement learning in simulation** | | | | | | |
+| **Additional data or test-time computation** | | | | | | |
 | Centaur | **99.5** | 98.9 | **98.0** | **100** | 85.9 | 92.6 |
 | RAP-DINO | 99.1 | 98.9 | 96.7 | **100** | 90.3 | 93.8 |
 | DrivoR, +134k synthetic | 99.1 | 99.2 | 96.9 | **100** | 91.6 | 94.6 |
@@ -164,7 +164,7 @@ leaderboard (accessed 29 November 2026), whose entries were all submitted after 
 |  | 2 | 90.2 | 88.4 | 91.9 | 98.6 | 70.0 | 88.0 | 50.1 | **98.5** | 76.2 | 48.3 |
 | GuideFlow | 1 | 99.6 | 98.0 | 99.4 | 99.3 | 79.7 | 99.3 | 94.9 | 97.1 | 58.2 |  |
 |  | 2 | 91.4 | 89.5 | 95.2 | 98.9 | 77.5 | 89.6 | 52.6 | 93.6 | 51.0 | 51.5 |
-| **Additional data, test-time optimization, or reinforcement learning in simulation** | | | | | | | | | | | |
+| **Additional data or test-time computation** | | | | | | | | | | | |
 | RAP-DINO | 1 | 97.1 | 94.4 | 98.8 | 99.8 | 83.9 | 96.9 | 94.7 | 96.4 | 66.2 |  |
 |  | 2 | 83.2 | 83.9 | 87.4 | 98.0 | 86.9 | 80.4 | 52.3 | 95.2 | 52.4 | 39.6 |
 | GigaPixel † | 1 | 99.4 | 95.8 | 99.4 | 99.8 | 68.1 | **99.6** | 91.8 | 97.6 | 49.8 |  |
