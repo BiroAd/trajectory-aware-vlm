@@ -437,6 +437,9 @@ predict() {  # predict <run dir> <checkpoint> <name>
 }
 predict $S3 checkpoints/merged/epoch-epoch=03.ckpt p3_aux_policy_ep03   # the scorer
 predict $S4 checkpoints/epochs/epoch-epoch=01.ckpt rl3_b0.005_ep01      # the final policy
+# released weights instead of own runs (see the README):
+#   predict $NAVSIM_EXP_ROOT/release/scorer stage3_scorer.ckpt p3_aux_policy_ep03
+#   predict $NAVSIM_EXP_ROOT/release/final_policy stage4_rl_policy.ckpt rl3_b0.005_ep01
 # smoke test: add --max-scenes 64
 # SLURM: RUN=rl3_b0.005/<timestamp> CKPT=checkpoints/epochs/epoch-epoch=01.ckpt NAME=rl3_b0.005_ep01 \
 #            sbatch scripts/evaluation/run_vision_llm_lora_predict_slurm.sh

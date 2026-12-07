@@ -6,7 +6,7 @@
 
 Supervisors: Dr. Bálint Gyires-Tóth (BME TMIT), András Béres (AUMOVIO Hungary Kft.)
 
-[Thesis (PDF)](#) · [Weights](#data-and-weights) · [Reproduction guide](docs/vision_llm_lora_reproduce.md)
+[Thesis (PDF)](#) · [Weights](https://huggingface.co/BiroAd/trajectory-aware-vlm) · [Reproduction guide](docs/vision_llm_lora_reproduce.md)
 
 </div>
 
@@ -94,10 +94,17 @@ navhard two-stage and the nuPlan maps. The base model comes from Hugging Face.
 huggingface-cli download Qwen/Qwen3.5-4B
 ```
 
-The trained weights will be released on Hugging Face. They are the final policy (stage 4, `rl3_b0.005`, epoch 1) and its
-scorer (stage 3, `p3_aux_policy`, epoch 3, whose score heads the final rules use), each with its run configuration. The
-checkpoints hold only the trained parameters, the LoRA adapters and the heads. The frozen backbone comes from
-Qwen3.5-4B.
+The trained weights are on Hugging Face at [BiroAd/trajectory-aware-vlm](https://huggingface.co/BiroAd/trajectory-aware-vlm). They are the final policy
+(stage 4, `rl3_b0.005`, epoch 1, `final_policy/stage4_rl_policy.ckpt`) and its scorer (stage 3, `p3_aux_policy`, epoch 3,
+`scorer/stage3_scorer.ckpt`, whose score heads the final rules use), each with its run configuration. The checkpoints
+hold only the trained parameters, the LoRA adapters and the heads. The frozen backbone comes from Qwen3.5-4B.
+
+```bash
+huggingface-cli download BiroAd/trajectory-aware-vlm --local-dir $NAVSIM_EXP_ROOT/release
+```
+
+Each folder of the download has the layout of a training run, so the evaluation scripts take it as `--run-dir`
+(section 7 of the reproduction guide).
 
 ## Installation
 
