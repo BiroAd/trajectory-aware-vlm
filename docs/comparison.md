@@ -16,6 +16,13 @@ ActWorld-JEPA and DriveTTO selected their final configuration on the test scenes
 The PDMS of this work is computed from the same simulation as the EPDMS, with the comfort term of NAVSIM v1. With this
 computation, the logged human trajectory scores 94.7, against 94.8 in the NAVSIM paper.
 
+The methods are grouped by their approach. The last group contains methods that use additional training data,
+optimization at test time (Centaur adapts its weights to each scene, TOAD and DriveTTO search around the first plan), or
+reinforcement learning in simulation. Several planners of the other groups also pretrain on other driving datasets, for
+example AutoVLA, Qwen-Drive-1.0, DriveVLA-W0, Epona and Drive-JEPA. They stay in their group, since this data is part
+of their approach. ChainFlow-VLA reports one model trained on navtrain and one trained on the larger trainval split, and
+the second is listed in the last group. DrivingGPT is left out, since its PDMS is reported on navmini.
+
 | Method | NC | DAC | TTC | Comf. | EP | PDMS |
 |---|---|---|---|---|---|---|
 | **Reference** | | | | | | |
@@ -37,11 +44,9 @@ computation, the logged human trajectory scores 94.7, against 94.8 in the NAVSIM
 | Hydra-MDP++ | 98.6 | 98.6 | 95.1 | **100** | 85.7 | 91.0 |
 | iPad | 98.6 | 98.3 | 94.9 | **100** | 88.0 | 91.7 |
 | SparseDriveV2 | 98.5 | 98.4 | 95.0 | 99.9 | 88.6 | 92.0 |
-| Centaur | **99.5** | 98.9 | **98.0** | **100** | 85.9 | 92.6 |
 | DrivoR | 98.9 | 98.3 | 96.2 | **100** | 89.1 | 93.1 |
 | DriveSuprim | 98.6 | 98.6 | 95.5 | **100** | 91.3 | 93.5 |
 | CLOVER | 98.6 | 99.1 | 95.8 | **100** | 92.8 | 94.5 |
-| FPD-Drive | 99.2 | 99.5 | 97.5 | 99.9 | 91.3 | 94.9 |
 | **World models** | | | | | | |
 | Epona | 97.9 | 95.1 | 93.8 | 99.9 | 80.4 | 86.2 |
 | DriveLaW | 99.0 | 97.1 | 96.7 | **100** | 81.3 | 89.1 |
@@ -53,8 +58,7 @@ computation, the logged human trajectory scores 94.7, against 94.8 in the NAVSIM
 | ActWorld-JEPA | 99.0 | 98.4 | 96.1 | 99.9 | 92.2 | 94.1 |
 | **Vision-language-action models** | | | | | | |
 | UniVLA | 96.9 | 91.1 | 91.7 | 96.7 | 76.8 | 81.7 |
-| DrivingGPT | 98.9 | 90.7 | 94.9 | 95.6 | 79.7 | 82.4 |
-| OneVL | 98.5 | 96.9 | 95.8 | **100** | 82.2 | 88.4 |
+| OneVL | 98.5 | 96.9 | 95.8 | **100** | 82.2 | 88.8 |
 | MindDrive | 98.4 | 97.0 | 95.1 | 99.9 | 82.8 | 88.9 |
 | AutoVLA | 98.4 | 95.6 | **98.0** | 99.9 | 81.9 | 89.1 |
 | DriveVLA-W0 | 98.7 | 99.1 | 95.3 | 99.3 | 83.3 | 90.2 |
@@ -62,13 +66,16 @@ computation, the logged human trajectory scores 94.7, against 94.8 in the NAVSIM
 | ReCogDrive | 97.9 | 97.3 | 94.9 | **100** | 87.3 | 90.8 |
 | DriveWorld-VLA | 99.1 | 98.2 | 96.1 | **100** | 85.9 | 91.3 |
 | DriveFine | 98.8 | 99.2 | 96.2 | **100** | 86.9 | 91.8 |
+| ChainFlow-VLA | 98.8 | 98.6 | 96.1 | **100** | 90.8 | 93.6 |
 | AUGUstus | 98.9 | 98.9 | 97.1 | **100** | 91.9 | 94.6 |
-| ChainFlow-VLA | 99.2 | 99.0 | 97.2 | 99.9 | 91.9 | 94.8 |
-| **Additional data, test-time search, or reinforcement learning in simulation** | | | | | | |
-| RAP-DINO, 10× data | 99.1 | 98.9 | 96.7 | **100** | 90.3 | 93.8 |
+| **Additional data, test-time optimization, or reinforcement learning in simulation** | | | | | | |
+| Centaur | **99.5** | 98.9 | **98.0** | **100** | 85.9 | 92.6 |
+| RAP-DINO, + rasterized data | 99.1 | 98.9 | 96.7 | **100** | 90.3 | 93.8 |
 | DrivoR, +134k synthetic | 99.1 | 99.2 | 96.9 | **100** | 91.6 | 94.6 |
 | DrivoR, +134k synthetic, + TOAD | 99.0 | 99.3 | 96.8 | **100** | 91.8 | 94.7 |
 | DriveZero | 99.0 | 99.2 | 96.0 | **100** | **93.1** | 94.8 |
+| ChainFlow-VLA, trained on trainval | 99.2 | 99.0 | 97.2 | 99.9 | 91.9 | 94.8 |
+| FPD-Drive | 99.2 | 99.5 | 97.5 | 99.9 | 91.3 | 94.9 |
 | DriveZero-Scale | 99.2 | 99.4 | 97.3 | 99.9 | 92.5 | 95.3 |
 | FPD-Drive-Pro | 99.3 | 99.3 | 97.4 | **100** | **93.1** | **95.5** |
 | DriveTTO | 99.3 | **99.6** | 97.3 | **100** | 92.9 | **95.5** |
@@ -157,10 +164,8 @@ leaderboard (accessed 29 November 2026), whose entries were all submitted after 
 |  | 2 | 90.2 | 88.4 | 91.9 | 98.6 | 70.0 | 88.0 | 50.1 | **98.5** | 76.2 | 48.3 |
 | GuideFlow | 1 | 99.6 | 98.0 | 99.4 | 99.3 | 79.7 | 99.3 | 94.9 | 97.1 | 58.2 |  |
 |  | 2 | 91.4 | 89.5 | 95.2 | 98.9 | 77.5 | 89.6 | 52.6 | 93.6 | 51.0 | 51.5 |
-| FPD-Drive | 1 | 99.3 | 98.4 | 99.7 | 99.6 | 78.0 | 99.1 | 96.0 | 97.3 | 50.7 |  |
-|  | 2 | 94.2 | 93.5 | 95.9 | **99.3** | 79.8 | 92.1 | 59.8 | 94.8 | 41.4 | 55.9 |
-| **Additional data, test-time search, or reinforcement learning in simulation** | | | | | | | | | | | |
-| RAP-DINO, 10× data | 1 | 97.1 | 94.4 | 98.8 | 99.8 | 83.9 | 96.9 | 94.7 | 96.4 | 66.2 |  |
+| **Additional data, test-time optimization, or reinforcement learning in simulation** | | | | | | | | | | | |
+| RAP-DINO, + rasterized data | 1 | 97.1 | 94.4 | 98.8 | 99.8 | 83.9 | 96.9 | 94.7 | 96.4 | 66.2 |  |
 |  | 2 | 83.2 | 83.9 | 87.4 | 98.0 | 86.9 | 80.4 | 52.3 | 95.2 | 52.4 | 39.6 |
 | GigaPixel † | 1 | 99.4 | 95.8 | 99.4 | 99.8 | 68.1 | **99.6** | 91.8 | 97.6 | 49.8 |  |
 |  | 2 | 93.7 | 92.9 | 96.0 | 98.9 | 62.6 | 90.7 | 60.2 | 98.2 | 58.8 | 50.1 |
@@ -172,6 +177,8 @@ leaderboard (accessed 29 November 2026), whose entries were all submitted after 
 |  | 2 | 94.5 | 94.2 | 95.8 | 99.2 | 75.8 | 92.8 | 60.1 | 96.1 | 43.2 | 53.2 |
 | DrivoR, +134k synthetic | 1 | 99.1 | 98.2 | 99.3 | 99.8 | 75.4 | 98.7 | 94.9 | 97.6 | 70.2 |  |
 |  | 2 | 92.3 | 91.6 | 97.3 | 99.1 | 75.7 | 90.6 | 56.1 | 98.4 | 44.7 | 54.6 |
+| FPD-Drive | 1 | 99.3 | 98.4 | 99.7 | 99.6 | 78.0 | 99.1 | 96.0 | 97.3 | 50.7 |  |
+|  | 2 | 94.2 | 93.5 | 95.9 | **99.3** | 79.8 | 92.1 | 59.8 | 94.8 | 41.4 | 55.9 |
 | DrivoR, +134k synthetic, + TOAD | 1 | 99.1 | 98.7 | 99.3 | **100** | 74.7 | 98.9 | 93.3 | 97.6 | 66.7 |  |
 |  | 2 | 93.8 | 94.0 | 97.3 | 98.9 | 74.0 | 92.2 | 57.4 | 97.8 | 47.1 | 56.5 |
 | DriveZero-Scale | 1 | 98.7 | **99.3** | **100** | 99.3 | 76.7 | 98.4 | 95.3 | 96.9 | 44.4 |  |
