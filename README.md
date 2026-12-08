@@ -104,7 +104,7 @@ hf download BiroAd/trajectory-aware-vlm --local-dir $NAVSIM_EXP_ROOT/release
 ```
 
 Each folder of the download has the layout of a training run, so the evaluation scripts take it as `--run-dir`
-(section 7 of the reproduction guide).
+([section 7](docs/vision_llm_lora_reproduce.md#7-evaluation) of the reproduction guide).
 
 ## Installation
 
@@ -130,13 +130,13 @@ commands for one machine and as the SLURM scripts of the thesis runs. All settin
 new modules, loss weights, learning rates, batch sizes, compute) are summarized in
 [docs/configuration.md](docs/configuration.md). In short:
 
-1. Cache the training features and the metric caches (guide, section 5).
+1. Cache the training features and the metric caches ([guide, section 5](docs/vision_llm_lora_reproduce.md#5-caches)).
 2. Score all 16,384 candidates of every navtrain scene with the PDM scorer
    (`scripts/evaluation/score_codebook_trajectories.py`) and write the score targets into the cache
    (`scripts/training/cache_pdm_score_targets.py`).
 3. Cache the auxiliary bird's-eye-view targets (`scripts/training/cache_aux_targets.py`).
 4. Train the four stages with `navsim/planning/script/run_training.py` and `agent=vision_llm_lora_agent`
-   (guide, section 6). The full pipeline takes about 31.5 hours on four A100 GPUs.
+   ([guide, section 6](docs/vision_llm_lora_reproduce.md#6-training)). The four stages take about 30 hours on four A100 GPUs.
 
 ## Evaluation
 
@@ -151,7 +151,7 @@ PRED=<name> SCORES_PRED=<scorer name> SPLIT=navtest SELECTION=mixture LAMBDA=10 
 ```
 
 The consistency rule (`scripts/evaluation/ec_aware_selection.py`), the navhard submission and the scripts for every
-figure of the thesis are described in sections 7 to 9 of the guide.
+figure of the thesis are described in sections [7](docs/vision_llm_lora_reproduce.md#7-evaluation) to [9](docs/vision_llm_lora_reproduce.md#9-figures-and-gifs) of the guide.
 
 ## Repository structure
 
