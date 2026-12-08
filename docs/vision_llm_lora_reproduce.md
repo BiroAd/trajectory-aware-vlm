@@ -7,17 +7,15 @@ Hydra configs of the runs that produced the reported numbers (`<run>/code/hydra/
 - **Plain commands**: one machine with GPUs, no scheduler.
 - **SLURM**: the batch scripts in `scripts/` that the thesis runs used.
 
-Final model: RL-3 β = 0.005, epoch 1 (`rl3_b0.005_ep01`). Its sub-scores come from its start model's heads
-(`p3_aux_policy_ep03`).
+Final model: stage 4, reinforcement learning with β = 0.005, epoch 1. Its sub-scores come from the heads of its start
+model, stage 3 at epoch 3. The commands keep the run names of the thesis (`p1d_total`, `p3_aux`, `p3_aux_policy`,
+`rl3_b0.005`, one per stage, see the overview below), since the figure scripts look for folders with these names.
 
 | Benchmark | Selection rule | Score |
 |---|---|---|
 | navtest, NAVSIM v2 EPDMS (human filter on / off) | mixture λ 10 + consistency rule n 64 | 0.906 / 0.873 |
 | navtest, NAVSIM v1 PDMS (v1 comfort) | mixture_v1 λ 10 | 0.918 |
 | navhard two-stage EPDMS | shortlist k 256 + consistency rule n 64 | 0.434 (0.435 ± 0.007 over 4 pipeline runs) |
-
-The results and the reasoning behind each choice are in the thesis (see the README). Code comments that mention
-numbered findings (F1, F2, ...) or other documents refer to development notes that are not part of this release.
 
 ## Contents
 
@@ -43,7 +41,7 @@ navtrain logs + sensors ──► training cache (features, targets) ──► +
  stage 1  p1d_total      phase 1: frozen Qwen3.5-4B; heads, planner queries, ego encoders     (best val FDE: ep 10)
  stage 2  p3_aux         phase 3: + LLM and vision LoRA, sub-score heads, aux BEV losses     (best head gap: ep 5)
  stage 3  p3_aux_policy  policy head only, on frozen stage-2 features     (offline val argmax: ep 3) ──► merge
- stage 4  rl3_b0.005     RL-3 (exact objective, β 0.005) from stage 3, reference = stage-3 policy   (ep 1)
+ stage 4  rl3_b0.005     RL (exact objective, β 0.005) from stage 3, reference = stage-3 policy   (ep 1)
                                                                          │
  predictions (GPU) ──► selection rule + NAVSIM scoring (CPU) ──► consistency rule (CPU) ──► EPDMS
 ```
@@ -347,7 +345,7 @@ S3_CKPT=$S3/checkpoints/merged/epoch-epoch=03.ckpt
 
 ### 6.4 Stage 4: RL fine-tuning (`rl3_b0.005`)
 
-RL-3 needs a per-scene reference from the stage-3 model:
+The RL stage needs a per-scene reference from the stage-3 model:
 
 - the reward of every codebook entry (the PDM total from 5.2);
 - the start model's fused state;
@@ -671,7 +669,7 @@ These are agent-config flags (`++agent.config.<flag>`). Their defaults are in
 | `lang_lr_multiplier`, `vision_lr_multiplier`, `traj_lr_multiplier` | 2–4 | learning rate per group, × the base LR 5e-4 |
 | `train_policy_head_only=true` | 3 | trains only the policy head; LoRA, sub-score heads and queries frozen |
 | `score_weighted_labels=true` | 3 | soft labels weighted by each trajectory's codebook score |
-| `rl_loss_weight`, `rl_beta` | 4 | RL-3 objective and its KL weight to the reference policy (thesis, Section 4.8) |
+| `rl_loss_weight`, `rl_beta` | 4 | RL objective and its KL weight to the reference policy (thesis, Section 4.8) |
 | `rl_reference_cache_path`, `rl_reference_head_path` | 4 | the reference cache (6.4) |
 
 Trainer and run flags:

@@ -95,7 +95,7 @@ huggingface-cli download Qwen/Qwen3.5-4B
 ```
 
 The trained weights are on Hugging Face at [BiroAd/trajectory-aware-vlm](https://huggingface.co/BiroAd/trajectory-aware-vlm). They are the final policy
-(stage 4, `rl3_b0.005`, epoch 1, `final_policy/stage4_rl_policy.ckpt`) and its scorer (stage 3, `p3_aux_policy`, epoch 3,
+(stage 4, epoch 1, `final_policy/stage4_rl_policy.ckpt`) and its scorer (stage 3, epoch 3,
 `scorer/stage3_scorer.ckpt`, whose score heads the final rules use), each with its run configuration. The checkpoints
 hold only the trained parameters, the LoRA adapters and the heads. The frozen backbone comes from Qwen3.5-4B.
 

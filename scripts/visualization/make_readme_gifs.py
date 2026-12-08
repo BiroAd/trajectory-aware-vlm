@@ -4,7 +4,7 @@ bird's-eye view with the 64 candidates the consistency rule chooses from (the mi
 predicted score), the chosen plan (mixture + consistency rule n 64, the best navtest rule) and the logged human.
 The title gives the logged speed (the car follows the recorded drive; the model only plans) and how far the plan and
 the human get in 4 s.
-Model: RL-3 rl3_b0.005_ep01 with its start model's sub-score heads (p3_aux_policy_ep03); scores: the official per-scene
+Model: the final model (stage 4, epoch 1) with the sub-score heads of its start model (stage 3, epoch 3); scores: the official per-scene
 navtest EPDMS of the chosen plans.
 
 Drives are chosen by fixed rules on --window consecutive navtest scenes (no hand picking; every chosen plan scores
