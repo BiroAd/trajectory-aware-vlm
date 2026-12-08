@@ -6,11 +6,13 @@ Run: pytest tests/test_vision_llm_lora_preprocessing.py
 
 from types import MethodType, SimpleNamespace
 
+import cv2
 import numpy as np
 import pytest
 import torch
+import torchvision.transforms as T
+from PIL import Image
 
-from navsim.agents.vision_llm.vision_llm_features import VisionLLMFeatureBuilder
 from navsim.agents.vision_llm_lora.vision_llm_lora_config import VisionLLMLoRAConfig
 from navsim.agents.vision_llm_lora.vision_llm_lora_features import VisionLLMLoRAFeatureBuilder
 from navsim.agents.vision_llm_lora.vision_llm_lora_model import VisionLLMLoRAModel
@@ -48,12 +50,29 @@ def _hf_patchify(images, patch_size=16, merge_size=2, temporal_patch_size=2):
     return p.reshape(b * gh * gw, c * temporal_patch_size * patch_size * patch_size)
 
 
+def _original_camera_feature(agent_input):
+    """The camera features of the first version of the agent (the run before 2026-10-26), as it computed them."""
+    cameras = agent_input.cameras[-1]
+
+    def crop(img):
+        return img[316:-316, 512:-512]
+
+    top = np.concatenate([crop(cameras.cam_l0.image), crop(cameras.cam_f0.image), crop(cameras.cam_r0.image)], 1)
+    bottom = np.concatenate([crop(cameras.cam_l2.image), crop(cameras.cam_b0.image), crop(cameras.cam_r2.image)], 1)
+    resized = cv2.resize(np.concatenate([top, bottom], 0), (672, 224), interpolation=cv2.INTER_LANCZOS4)
+    image = Image.fromarray(cv2.cvtColor(resized, cv2.COLOR_BGR2RGB))
+    tiles = [image.crop(((i % 6) * 112, (i // 6) * 112, (i % 6 + 1) * 112, (i // 6 + 1) * 112)) for i in range(12)]
+    tiles.append(image.resize((112, 112)))
+    transform = T.Compose([T.ToTensor(), T.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))])
+    return torch.stack([transform(tile) for tile in tiles])
+
+
 def test_lora_builder_defaults_reproduce_original_features():
     rng = np.random.default_rng(0)
     agent_input = _agent_input(lambda _: rng.integers(0, 256, (1080, 1920, 3), dtype=np.uint8))
     config = VisionLLMLoRAConfig()
 
-    original = VisionLLMFeatureBuilder(config)._get_camera_feature(agent_input)
+    original = _original_camera_feature(agent_input)
     lora = VisionLLMLoRAFeatureBuilder(config)._get_camera_feature(agent_input)
 
     assert lora.shape == (13, 3, 112, 112)

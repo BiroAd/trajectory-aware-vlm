@@ -8,13 +8,9 @@ import torchvision.transforms as T
 from nuplan.common.actor_state.oriented_box import OrientedBox
 from nuplan.common.actor_state.state_representation import StateSE2
 from nuplan.common.maps.abstract_map import SemanticMapLayer
+from nuplan.planning.simulation.trajectory.trajectory_sampling import TrajectorySampling
 from PIL import Image
 
-from navsim.agents.vision_llm.vision_llm_features import (
-    BoundingBox2DIndex,
-    VisionLLMFeatureBuilder,
-    VisionLLMTargetBuilder,
-)
 from navsim.common.dataclasses import AgentInput, Scene
 from navsim.common.enums import BoundingBoxIndex
 from navsim.planning.scenario_builder.navsim_scenario_utils import tracked_object_types
@@ -26,14 +22,48 @@ IMAGE_NORMALIZATION = {
 }
 
 
-class VisionLLMLoRAFeatureBuilder(VisionLLMFeatureBuilder):
-    """Thin wrapper to keep LoRA feature builder customization isolated."""
+class VisionLLMLoRAFeatureBuilder(AbstractFeatureBuilder):
+    """Camera tiles, velocity, acceleration and driving command of the current frame."""
+
+    def __init__(self, config):
+        """:param config: VisionLLMLoRAConfig"""
+        self._config = config
+
+    def get_unique_name(self) -> str:
+        # Cache file name of the training cache (vision_llm_feature.gz), kept from the first version of this agent so
+        # that existing caches stay valid.
+        return "vision_llm_feature"
+
+    def compute_features(self, agent_input: AgentInput) -> Dict[str, torch.Tensor]:
+        ego_status = agent_input.ego_statuses[-1]
+        return {
+            "camera_feature": self._get_camera_feature(agent_input),
+            "velocity": torch.tensor(ego_status.ego_velocity, dtype=torch.float32),
+            "acceleration": torch.tensor(ego_status.ego_acceleration, dtype=torch.float32),
+            "driving_command": torch.argmax(torch.tensor(ego_status.driving_command, dtype=torch.int16)),
+        }
+
+    @staticmethod
+    def dynamic_preprocess(image: Image.Image, image_size: int, use_thumbnail: bool = False) -> list:
+        """
+        Cut a 6 x 2 tile canvas into its 12 tiles, row by row; with use_thumbnail the whole canvas resized to one tile
+        is appended as the 13th image.
+        """
+        columns, rows = 6, 2
+        tiles = [
+            image.crop((c * image_size, r * image_size, (c + 1) * image_size, (r + 1) * image_size))
+            for r in range(rows)
+            for c in range(columns)
+        ]
+        if use_thumbnail:
+            tiles.append(image.resize((image_size, image_size)))
+        return tiles
 
     def _get_camera_feature(self, agent_input: AgentInput) -> torch.Tensor:
         """
         Two rows of 6 tiles plus an optional 13th image. Camera layout, thumbnail, tile size, channel order and
         normalization come from the config (docs/vision_llm_lora_findings.md F9, F10, F11). The config defaults
-        reproduce the parent's output.
+        reproduce the features of the first version of this agent.
         :param agent_input: input dataclass
         :return: [13, 3, tile, tile], or [12, 3, tile, tile] with thumbnail="none"
         """
@@ -180,8 +210,24 @@ class VisionLLMLoRAEgoHistoryBuilder(_MountedCacheRoot, AbstractFeatureBuilder):
         }
 
 
-class VisionLLMLoRATargetBuilder(VisionLLMTargetBuilder):
-    """Thin wrapper to keep LoRA target builder customization isolated."""
+class VisionLLMLoRATargetBuilder(AbstractTargetBuilder):
+    """The future ego trajectory, {"trajectory": (num_poses, 3)} x, y, heading in the ego frame of the current frame."""
+
+    def __init__(self, trajectory_sampling: TrajectorySampling, config=None):
+        """
+        :param trajectory_sampling: number of future poses and their spacing
+        :param config: VisionLLMLoRAConfig (unused)
+        """
+        self._trajectory_sampling = trajectory_sampling
+        self._config = config
+
+    def get_unique_name(self) -> str:
+        # Cache file name (vision_llm_target.gz), kept from the first version of this agent.
+        return "vision_llm_target"
+
+    def compute_targets(self, scene: Scene) -> Dict[str, torch.Tensor]:
+        poses = scene.get_future_trajectory(num_trajectory_frames=self._trajectory_sampling.num_poses).poses
+        return {"trajectory": torch.tensor(poses)}
 
 
 # Order of the sub-score rows in "pdm_scores" (as score_codebook_trajectories.py names the metrics).

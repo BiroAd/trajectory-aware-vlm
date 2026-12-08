@@ -1,14 +1,12 @@
 import math
 from typing import Any, Dict, List, Optional, Union
 
-import pytorch_lightning as pl
 import torch
 from nuplan.planning.simulation.trajectory.trajectory_sampling import TrajectorySampling
 from torch.optim import Optimizer
 from torch.optim.lr_scheduler import LRScheduler
 
 from navsim.agents.abstract_agent import AbstractAgent
-from navsim.agents.vision_llm_lora.vision_llm_lora_callback import VisionLLMLoRACallback
 from navsim.agents.vision_llm_lora.vision_llm_lora_config import VisionLLMLoRAConfig
 from navsim.agents.vision_llm_lora.vision_llm_lora_aux import aux_output_channels
 from navsim.agents.vision_llm_lora.vision_llm_lora_features import (
@@ -533,9 +531,6 @@ class VisionLLMLoRAAgent(AbstractAgent):
                 decay.append(param)
 
         return decay, no_decay
-
-    def get_training_callbacks(self) -> List[pl.Callback]:
-        return [VisionLLMLoRACallback(self._config)]
 
     def compute_trajectory(self, agent_input: AgentInput) -> Trajectory:
         self.eval()
