@@ -61,7 +61,7 @@ The runs used 4 × A100-SXM4-40GB for training and 1 GPU for inference and cachi
 |---|---|---|
 | Stage 1 (batch 8 per GPU) | 4 GPUs | ~40 min per epoch, peak 39.5 GB per GPU |
 | Stage 2 | 4 GPUs | ~10 h (9 epochs, early stopping) |
-| Stage 3 | 4 GPUs | 1.5–3.5 h (4 epochs, 24–51 min per epoch with validation) |
+| Stage 3 | 4 GPUs | ~2 h (4 epochs) |
 | Stage 4 | 4 GPUs | under 4 h (the SLURM time limit used) |
 | Predictions, navtest + navhard | 1 GPU | 16–18 min |
 | Scoring one rule on navtest | 4 CPUs | ~19 min |
