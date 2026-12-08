@@ -17,6 +17,12 @@ model, stage 3 at epoch 3. The commands keep the run names of the thesis (`p1d_t
 | navtest, NAVSIM v1 PDMS (v1 comfort) | mixture_v1 λ 10 | 0.918 |
 | navhard two-stage EPDMS | shortlist k 256 + consistency rule n 64 | 0.434 (0.435 ± 0.007 over 4 pipeline runs) |
 
+The trained weights are on Hugging Face: [BiroAd/trajectory-aware-vlm](https://huggingface.co/BiroAd/trajectory-aware-vlm).
+It holds `final_policy/stage4_rl_policy.ckpt` and `scorer/stage3_scorer.ckpt`, each with its `code/hydra/overrides.yaml`.
+To evaluate without training, download them and go straight to section 7, using `--run-dir <download>/final_policy
+--checkpoint stage4_rl_policy.ckpt` and `--run-dir <download>/scorer --checkpoint stage3_scorer.ckpt`. On 64 navtest
+scenes, the downloaded weights reproduce the thesis predictions bit for bit.
+
 ## Contents
 
 1. [Pipeline overview](#1-pipeline-overview)
@@ -119,7 +125,7 @@ E=$NAVSIM_EXP_ROOT                                   # shorthand used below
 **Base model.** Download Qwen/Qwen3.5-4B once (about 9 GB):
 
 ```bash
-huggingface-cli download Qwen/Qwen3.5-4B
+hf download Qwen/Qwen3.5-4B          # older huggingface_hub: huggingface-cli download Qwen/Qwen3.5-4B
 ```
 
 The scripts set `HF_HUB_OFFLINE=1` and load the model from `HF_HOME`.
@@ -127,8 +133,9 @@ The scripts set `HF_HUB_OFFLINE=1` and load the model from `HF_HOME`.
 To check the environment on a GPU, run `python scripts/setup/check_vlm_env.py`.
 
 **Weights & Biases.** `navsim/planning/script/run_training.py` logs to W&B (project `vision_llm_project`) and calls
-`wandb.login()`, which reads your key from the `WANDB_API_KEY` environment variable (or from a prior `wandb login`). The learning-curve figure reads the offline `.wandb` files in each run folder. Whether
-`WANDB_MODE=offline` alone avoids the login is UNVERIFIED.
+`wandb.login()`, which reads your key from `WANDB_API_KEY` (or a previous `wandb login`). Set it before training:
+`export WANDB_API_KEY=<your key>`. The learning-curve figure reads the offline `.wandb` files in each run folder.
+Training without a W&B account (`WANDB_MODE=offline`) is UNVERIFIED.
 
 ## 4. Data
 

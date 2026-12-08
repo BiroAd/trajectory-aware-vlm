@@ -91,7 +91,7 @@ Download the NAVSIM data as described in [docs/install.md](docs/install.md). The
 navhard two-stage and the nuPlan maps. The base model comes from Hugging Face.
 
 ```bash
-huggingface-cli download Qwen/Qwen3.5-4B
+hf download Qwen/Qwen3.5-4B
 ```
 
 The trained weights are on Hugging Face at [BiroAd/trajectory-aware-vlm](https://huggingface.co/BiroAd/trajectory-aware-vlm). They are the final policy
@@ -100,7 +100,7 @@ The trained weights are on Hugging Face at [BiroAd/trajectory-aware-vlm](https:/
 hold only the trained parameters, the LoRA adapters and the heads. The frozen backbone comes from Qwen3.5-4B.
 
 ```bash
-huggingface-cli download BiroAd/trajectory-aware-vlm --local-dir $NAVSIM_EXP_ROOT/release
+hf download BiroAd/trajectory-aware-vlm --local-dir $NAVSIM_EXP_ROOT/release
 ```
 
 Each folder of the download has the layout of a training run, so the evaluation scripts take it as `--run-dir`
