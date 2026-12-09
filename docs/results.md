@@ -32,7 +32,8 @@ candidates with the consistency rule.
 | C (v1 comfort) | 99.1 ± 0.1 | 99.1 | 98.9 | 99.0 | 99.1 |
 | PDMS | 91.8 ± 0.1 | 91.8 | 91.8 | 91.8 | 91.9 |
 
-The logged human trajectory scores 94.7 with this computation (94.8 in the NAVSIM paper).
+The human driver, as reported in the NAVSIM paper (used in the thesis, Tables 6.1 and 6.3): NC 100.0, DAC 100.0,
+TTC 100.0, EP 87.5, C 99.9, PDMS 94.8. Recomputed with this pipeline, the logged human trajectory scores 94.7.
 
 ### navtest, EPDMS (NAVSIM v2) and navhard
 
@@ -51,7 +52,8 @@ The logged human trajectory scores 94.7 with this computation (94.8 in the NAVSI
 | Combined navhard EPDMS | | | 43.5 ± 0.7 | |
 
 With the human filter left out of the score, as in devkit 2.0 to 2.1.2, the navtest EPDMS of the final model is
-87.3 ± 0.2 and that of the human driver 90.3.
+87.3 ± 0.2 and that of the human driver 90.3. The human driver reaches 100.0 on LK and TLC only because the filter
+waives the scenes it fails; without the filter it scores 87.4 and 97.4.
 
 ## Model variants
 
