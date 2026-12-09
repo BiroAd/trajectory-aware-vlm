@@ -24,7 +24,9 @@ command and Hydra flag that sets these values is in the [reproduction guide](vis
 | Target layers | `q_proj`, `k_proj`, `v_proj`, `o_proj` (full-attention layers); `in_proj_qkv`, `in_proj_z`, `out_proj` (Gated DeltaNet layers); `gate_proj`, `up_proj`, `down_proj` (MLP of every block) | `attn.qkv`, `attn.proj`, `linear_fc1`, `linear_fc2` (the last two also match the merger) |
 | Trainable parameters | about 61 million | about 6.5 million |
 
-Without the Gated DeltaNet projections, the adapters of the language model would reach only the 8 full-attention layers.
+Without the Gated DeltaNet projections, the adapters of the language model would change the mixing of the tokens only in
+the 8 full-attention layers (the MLP adapters are in every block). Together, the two sets of adapters have about 67 million
+parameters.
 
 ## Modules trained from scratch
 
