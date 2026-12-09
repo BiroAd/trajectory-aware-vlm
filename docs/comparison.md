@@ -46,7 +46,7 @@ the second is listed in the last group. DrivingGPT is left out, since its PDMS i
 | SparseDriveV2 | 98.5 | 98.4 | 95.0 | 99.9 | 88.6 | 92.0 |
 | DrivoR | 98.9 | 98.3 | 96.2 | **100** | 89.1 | 93.1 |
 | DriveSuprim | 98.6 | 98.6 | 95.5 | **100** | 91.3 | 93.5 |
-| CLOVER | 98.6 | 99.1 | 95.8 | **100** | 92.8 | 94.5 |
+| CLOVER | 99.1 | 99.0 | 96.9 | **100** | 91.7 | 94.5 |
 | **World models** | | | | | | |
 | Epona | 97.9 | 95.1 | 93.8 | 99.9 | 80.4 | 86.2 |
 | DriveLaW | 99.0 | 97.1 | 96.7 | **100** | 81.3 | 89.1 |
@@ -65,7 +65,7 @@ the second is listed in the last group. DrivingGPT is left out, since its PDMS i
 | Qwen-Drive-1.0 | 98.6 | 98.2 | 95.9 | **100** | 84.8 | 90.7 |
 | ReCogDrive | 97.9 | 97.3 | 94.9 | **100** | 87.3 | 90.8 |
 | DriveWorld-VLA | 99.1 | 98.2 | 96.1 | **100** | 85.9 | 91.3 |
-| DriveFine | 98.8 | 99.2 | 96.2 | **100** | 86.9 | 91.8 |
+| DriveFine | 98.8 | 98.6 | 96.2 | **100** | 86.9 | 91.8 |
 | ChainFlow-VLA | 98.8 | 98.6 | 96.1 | **100** | 90.8 | 93.6 |
 | AUGUstus | 98.9 | 98.9 | 97.1 | **100** | 91.9 | 94.6 |
 | **Additional data or test-time computation** | | | | | | |
@@ -91,6 +91,7 @@ whose devkit version could not be established are left out. The upper block is t
 all its values use the corrected evaluator, and from the own tables of ActWorld-JEPA, MomWorld, GraphWorld and
 MomADv2. AUGUstus reports the score with and without the filter for itself, TransFuser and DiffusionDrive (its human
 driver: 94.5 and 90.3, as here), so these three methods appear in both blocks, each with the value of its convention.
+Metis is left out although DriveTTO lists it (89.5), since its own table gives the human driver 90.3 (old convention).
 
 | Method | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC | EPDMS |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -103,7 +104,6 @@ driver: 94.5 and 90.3, as here), so these three methods appear in both blocks, e
 | EponaV2 | 98.5 | 97.4 | 99.5 | **99.9** | 87.9 | 98.1 | 97.7 | 98.2 | 77.4 | 88.9 |
 | Auto-JEPA | 98.5 | 98.7 | 98.3 | 99.7 | 90.5 | 97.9 | 94.7 | 97.8 | 75.2 | 89.1 |
 | GraphWorld | 98.4 | 98.8 | 99.1 | 99.1 | 85.9 | 97.9 | 96.0 | 97.8 | 74.6 | 89.5 |
-| Metis | 98.4 | 97.2 | 99.6 | 99.8 | 87.8 | 97.7 | 97.8 | 98.4 | 88.0 | 89.5 |
 | DriveFuture | 98.8 | 99.1 | 99.6 | **99.9** | 86.6 | 98.4 | 96.4 | 98.3 | 74.8 | 89.9 |
 | SparseDriveV2 | 98.1 | 98.1 | 99.6 | 99.8 | **91.1** | 97.3 | 96.9 | 98.2 | 78.4 | 90.1 |
 | MomWorld | 98.1 | 98.1 | 99.5 | 99.8 | 88.9 | 98.2 | 96.1 | 98.3 | 90.6 | 90.1 |
