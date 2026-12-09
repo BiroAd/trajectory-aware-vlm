@@ -27,7 +27,7 @@ the second is listed in the last group. DrivingGPT is left out, since its PDMS i
 |---|---|---|---|---|---|---|
 | **Reference** | | | | | | |
 | Human driver | 100 | 100 | 100 | 99.9 | 87.5 | 94.8 |
-| PDM-Closed, privileged | 94.6 | 99.8 | 89.9 | 86.9 | 99.9 | 89.1 |
+| PDM-Closed, privileged | 94.6 | 99.8 | 86.9 | 99.9 | 89.9 | 89.1 |
 | **Perception and imitation** | | | | | | |
 | UniAD | 97.8 | 91.9 | 92.9 | **100** | 78.8 | 83.4 |
 | TransFuser | 97.7 | 92.8 | 92.8 | **100** | 79.2 | 84.0 |
