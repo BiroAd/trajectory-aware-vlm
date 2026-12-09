@@ -89,15 +89,17 @@ Two blocks, which differ in the version of the devkit. In devkit 2.2, the human 
 2.0 to 2.1.2, before the fix, it changed only the reported sub-scores, and the score was computed without it. Values
 whose devkit version could not be established are left out. The upper block is taken from DriveTTO, which states that
 all its values use the corrected evaluator, and from the own tables of ActWorld-JEPA, MomWorld, GraphWorld and
-MomADv2. AUGUstus reports its score with and without the filter. It is listed in the lower block, and its score with
-the filter is 90.7.
+MomADv2. AUGUstus reports the score with and without the filter for itself, TransFuser and DiffusionDrive (its human
+driver: 94.5 and 90.3, as here), so these three methods appear in both blocks, each with the value of its convention.
 
 | Method | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC | EPDMS |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Devkit 2.2, human filter in the score** | | | | | | | | | | |
 | *Human driver* | 100 | 100 | 99.8 | 100 | 87.4 | 100 | 100 | 98.1 | 90.1 | 94.5 |
+| TransFuser | 96.9 | 89.9 | 97.8 | 99.7 | 87.1 | 95.4 | 92.7 | 98.3 | 87.2 | 84.0 |
 | DriveVLA-W0 | 98.4 | 95.2 | 99.4 | **99.9** | 86.6 | 97.9 | 97.8 | 98.3 | 82.7 | 86.9 |
 | MomADv2 | 98.3 | 97.4 | **99.7** | 99.3 | 89.6 | 97.8 | 95.5 | **98.6** | **91.7** | 87.9 |
+| DiffusionDrive | 98.2 | 96.2 | 99.5 | 99.8 | 87.4 | 97.3 | 96.9 | 98.4 | 87.7 | 88.2 |
 | EponaV2 | 98.5 | 97.4 | 99.5 | **99.9** | 87.9 | 98.1 | 97.7 | 98.2 | 77.4 | 88.9 |
 | Auto-JEPA | 98.5 | 98.7 | 98.3 | 99.7 | 90.5 | 97.9 | 94.7 | 97.8 | 75.2 | 89.1 |
 | GraphWorld | 98.4 | 98.8 | 99.1 | 99.1 | 85.9 | 97.9 | 96.0 | 97.8 | 74.6 | 89.5 |
@@ -106,6 +108,7 @@ the filter is 90.7.
 | SparseDriveV2 | 98.1 | 98.1 | 99.6 | 99.8 | **91.1** | 97.3 | 96.9 | 98.2 | 78.4 | 90.1 |
 | MomWorld | 98.1 | 98.1 | 99.5 | 99.8 | 88.9 | 98.2 | 96.1 | 98.3 | 90.6 | 90.1 |
 | CLOVER | **99.4** | 99.3 | 99.5 | 99.8 | 86.9 | **98.9** | 95.2 | 98.2 | 75.5 | 90.4 |
+| AUGUstus | 99.0 | 97.9 | **99.7** | **99.9** | 87.3 | 98.4 | 98.0 | 98.3 | 87.2 | 90.7 |
 | SUV | 99.1 | 97.8 | **99.7** | 99.8 | 87.8 | 98.7 | **98.1** | 98.4 | 88.3 | 91.0 |
 | ActWorld-JEPA | 98.7 | 98.7 | 99.1 | 99.8 | 88.7 | 98.2 | 97.7 | 97.9 | 85.0 | 91.6 |
 | DriveTTO | 99.3 | **99.6** | **99.7** | 99.7 | 90.5 | **98.9** | 95.2 | 98.3 | 80.7 | **92.3** |
@@ -115,7 +118,7 @@ the filter is 90.7.
 | *Human driver* | 100 | 100 | 99.8 | 100 | 87.4 | 100 | 100 | 98.1 | 90.1 | 90.3 |
 | TransFuser | 96.9 | 89.9 | 97.8 | 99.7 | 87.1 | 95.4 | 92.7 | 98.3 | 87.2 | 76.7 |
 | LTF | 97.7 | 94.0 | 99.3 | 99.8 | 87.2 | 96.7 | 95.5 | 98.3 | 82.9 | 81.5 |
-| DiffusionDrive | 98.4 | 95.5 | 99.5 | 99.8 | 87.5 | 97.5 | 96.9 | **98.4** | 87.7 | 84.2 |
+| DiffusionDrive | 98.2 | 96.2 | 99.5 | 99.8 | 87.4 | 97.3 | 96.9 | **98.4** | 87.7 | 84.7 |
 | GTRS-Dense, ViT-L | **99.0** | 97.8 | 99.3 | **99.9** | 86.3 | **98.3** | 95.1 | 98.3 | 71.9 | 84.7 |
 | Hydra-MDP++, ViT-L | 98.5 | 98.5 | 99.5 | 99.7 | 87.4 | 97.9 | 95.8 | 98.2 | 75.7 | 85.6 |
 | ZTRS, ViT-L | 98.2 | **99.1** | **99.7** | 99.8 | 86.9 | 97.5 | 96.6 | 98.2 | 78.2 | 86.2 |
