@@ -372,6 +372,18 @@ perfect stage two would raise the two-stage EPDMS to 0.786 and a perfect stage o
 | HC | 0.966 / 3.4% | 0.959 / 5.3% | +0.005 | +0.002 | +0.002 |
 | EC | 0.769 / 23.1% | 0.783 / 26.2% | +0.028 | +0.016 | +0.012 |
 
+### Reactive traffic
+
+The same saved predictions of one policy, the reinforcement learning stage with β = 0.02 and the policy rule (argmax),
+scored on navtest with the official non-reactive traffic and with the reactive traffic of navhard, in which the other
+road users respond to the ego vehicle (thesis, Section 6.8). All 12,146 scenes are valid in both. The reactive row is a
+diagnostic, not an official navtest score.
+
+| Traffic | navtest EPDMS | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC | Scenes scored 0 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Non-reactive (official) | 0.8950 | 0.9814 | 0.9795 | 0.9925 | 0.9988 | 0.8891 | 0.9756 | 0.9565 | 0.9831 | 0.8208 | 4.07% |
+| Reactive | 0.8926 | 0.9778 | 0.9795 | 0.9925 | 0.9988 | 0.8916 | 0.9769 | 0.9565 | 0.9831 | 0.8208 | 4.45% |
+
 ## Inference speed
 
 One forward pass on one NVIDIA A100 40 GB in bfloat16, with real validation inputs (10 warm-up and 50 timed
