@@ -229,6 +229,35 @@ auxiliary losses (a lower bound, since the decoder never saw these features).
 | IoU of vehicles | 0.184 | 0.131 | 0.041 |
 | IoU of pedestrians | 0.002 | 0.001 | 0.005 |
 
+## Reinforcement learning
+
+The reinforcement learning stage of the final model with the exact objective at β = 0.005 was trained six times from
+the same start model, the third stage of the first full run, with different seeds (thesis, Sections 6.1 and 6.6.2).
+Seed 0 is the first run of the final model. Scores are between 0 and 1, on navtest with the mixture of policy and score
+heads or with the policy alone, and on navhard with the shortlist of 256 candidates, all without the consistency rule.
+
+| Metric | Seed 0 | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Seed 5 | Mean ± SD | Range |
+|---|---|---|---|---|---|---|---|---|
+| navtest PDMS, mixture | 0.9178 | 0.9171 | 0.9165 | 0.9151 | 0.9177 | 0.9171 | 0.9169 ± 0.0010 | 0.9151–0.9178 |
+| navtest EPDMS, mixture | 0.8948 | 0.8945 | 0.8916 | 0.8925 | 0.8951 | 0.8943 | 0.8938 ± 0.0014 | 0.8916–0.8951 |
+| navtest EPDMS, policy | 0.8920 | 0.8925 | 0.8886 | 0.8916 | 0.8931 | 0.8934 | 0.8918 ± 0.0017 | 0.8886–0.8934 |
+| navhard EPDMS, shortlist | 0.412 | 0.420 | 0.417 | 0.410 | 0.397 | 0.404 | 0.410 ± 0.009 | 0.397–0.420 |
+
+The two variants of GRPO were trained once each, from the same start model with seed 0 and otherwise the same recipe,
+with 32 sampled candidates per scene. Dr. GRPO does not divide the advantages by the standard deviation of the rewards
+in the group. KL is the divergence from the start model in nats, and the proxy is the validation score of the selected
+plan (0.789 for the start model).
+
+| Objective | KL | Proxy | navtest PDMS, mixture | navtest EPDMS, mixture | navtest EPDMS, policy | navhard EPDMS, shortlist |
+|---|---|---|---|---|---|---|
+| Exact (seed 0) | 3.06 | 0.855 | 0.9178 | 0.8948 | 0.8920 | 0.412 |
+| Dr. GRPO | 2.87 | 0.858 | 0.9159 | 0.8939 | 0.8924 | 0.393 |
+| GRPO | 12.73 | 0.762 | 0.8609 | 0.8026 | 0.7750 | 0.349 |
+
+Every navtest score of Dr. GRPO lies inside the range of the six runs of the exact objective, and its navhard score
+just below it. The policy of standard GRPO scores zero in 15.6% of the navtest scenes, against 3.9% for Dr. GRPO. Its
+loss of 0.092 on the navtest EPDMS with the mixture is 66 times the standard deviation of the six runs.
+
 ## Inference speed
 
 One forward pass on one NVIDIA A100 40 GB in bfloat16, with real validation inputs (10 warm-up and 50 timed
