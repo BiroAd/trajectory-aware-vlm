@@ -151,6 +151,25 @@ Stage two, synthetic scenes:
 |  | Mixture + consistency | 51.9 | 82.9 | 84.0 | 90.9 | 98.1 | 80.7 | 81.2 | 49.1 | 95.7 | 86.2 |
 | 4, no aux. | Shortlist + consistency | 53.3 | 86.1 | 85.3 | 91.7 | 98.4 | 73.6 | 84.7 | 53.7 | 95.4 | 78.8 |
 
+## Imitation accuracy
+
+Imitation accuracy and driving quality of models that start from the same first stage and use no auxiliary losses
+(thesis, Section 6.4.2). Every row is the most likely plan of the policy, a single run (seed 0). FDE and proxy are
+measured on the validation part of navtrain; the proxy is the score of the selected plan without extended comfort and
+without the human filter (values between 0 and 1). The official scores and sub-scores are on navtest (EPDMS of NAVSIM
+v2 unless marked), navhard is the two-stage EPDMS. The second stage trained with the score losses alone does not train
+the policy, so this policy was not scored on the benchmarks.
+
+| Stage | FDE (m) | Proxy | PDMS | EPDMS | navhard | DAC | EP | EC | Zero |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1.96 | 0.698 | 78.8 | 76.9 | 17.0 | 86.6 | 87.0 | 80.5 | 16.9 |
+| 2, imitation | 1.84 | 0.721 | 80.4 | 78.5 | 18.9 | 87.8 | 87.3 | 81.1 | 15.3 |
+| 2, scores | 2.54 | 0.743 | – | – | – | – | – | – | – |
+| 3, no aux. | 1.96 | 0.777 | 85.2 | 83.2 | 23.4 | 92.8 | 87.4 | 80.5 | 10.1 |
+
+After reinforcement learning, over the four full runs of the final pipeline (with the auxiliary losses), the validation
+FDE of the policy rises from 1.97 to 2.81 ± 0.12 m, while the proxy score of its choice rises from 0.789 to 0.857.
+
 ## Auxiliary decoder
 
 Quality of the maps of the frozen auxiliary decoder of the second stage on 3,000 validation scenes, read from its own
