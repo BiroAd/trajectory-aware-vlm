@@ -258,6 +258,22 @@ Every navtest score of Dr. GRPO lies inside the range of the six runs of the exa
 just below it. The policy of standard GRPO scores zero in 15.6% of the navtest scenes, against 3.9% for Dr. GRPO. Its
 loss of 0.092 on the navtest EPDMS with the mixture is 66 times the standard deviation of the six runs.
 
+### Extended comfort in the reward
+
+The reward of this stage with the extended comfort of each candidate (with respect to the plan of the previous frame)
+added at weight 2 or 4, against the first run of the final model, all trained once at β = 0.005 from the same start
+(thesis, Section 6.6.3). Scores between 0 and 1. The consistency rule targets the extended comfort, which the PDMS does
+not contain, so it is not applied to the PDMS.
+
+| Reward | Rule | navtest PDMS | navtest EPDMS | EC | EP | navhard EPDMS |
+|---|---|---|---|---|---|---|
+| Without EC | Policy | 0.9143 | 0.8920 | 0.780 | 0.892 | 0.365 |
+| EC, weight 2 | Policy | 0.9095 | 0.8943 | 0.851 | 0.879 | 0.376 |
+| EC, weight 4 | Policy | 0.9051 | 0.8913 | 0.870 | 0.870 | 0.379 |
+| Without EC | Policy + consistency | – | 0.9027 | 0.915 | 0.892 | 0.393 |
+| EC, weight 2 | Policy + consistency | – | 0.8996 | 0.941 | 0.879 | 0.396 |
+| EC, weight 4 | Policy + consistency | – | 0.8943 | 0.948 | 0.869 | 0.397 |
+
 ## Inference speed
 
 One forward pass on one NVIDIA A100 40 GB in bfloat16, with real validation inputs (10 warm-up and 50 timed
