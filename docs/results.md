@@ -262,17 +262,64 @@ loss of 0.092 on the navtest EPDMS with the mixture is 66 times the standard dev
 
 The reward of this stage with the extended comfort of each candidate (with respect to the plan of the previous frame)
 added at weight 2 or 4, against the first run of the final model, all trained once at β = 0.005 from the same start
-(thesis, Section 6.6.3). Scores between 0 and 1. The consistency rule targets the extended comfort, which the PDMS does
-not contain, so it is not applied to the PDMS.
+(thesis, Section 6.6.3). Scores between 0 and 1. The PDMS of the two variants with the consistency rule was not
+computed; the PDMS contains no extended comfort, so the rule cannot gain there.
 
 | Reward | Rule | navtest PDMS | navtest EPDMS | EC | EP | navhard EPDMS |
 |---|---|---|---|---|---|---|
 | Without EC | Policy | 0.9143 | 0.8920 | 0.780 | 0.892 | 0.365 |
 | EC, weight 2 | Policy | 0.9095 | 0.8943 | 0.851 | 0.879 | 0.376 |
 | EC, weight 4 | Policy | 0.9051 | 0.8913 | 0.870 | 0.870 | 0.379 |
-| Without EC | Policy + consistency | – | 0.9027 | 0.915 | 0.892 | 0.393 |
+| Without EC | Policy + consistency | 0.9123 | 0.9027 | 0.915 | 0.892 | 0.393 |
 | EC, weight 2 | Policy + consistency | – | 0.8996 | 0.941 | 0.879 | 0.396 |
 | EC, weight 4 | Policy + consistency | – | 0.8943 | 0.948 | 0.869 | 0.397 |
+
+## Selection rules
+
+Every selection rule of the final model in each of the four full runs (thesis, Section 6.7). All rules of one run
+choose from the same predictions of that run. The score heads are those of the second stage of each run. Scores are
+between 0 and 1. In every run, the mixture is the best rule on the PDMS, the mixture with the consistency rule on the
+navtest EPDMS, and the shortlist with the consistency rule on navhard, and the consistency rule raises every base rule
+on the navtest EPDMS and on navhard and lowers it on the PDMS.
+
+navtest, PDMS (NAVSIM v1):
+
+| Rule | Run 1 | Run 2 | Run 3 | Run 4 | Mean |
+|---|---|---|---|---|---|
+| Policy | 0.9143 | 0.9137 | 0.9136 | 0.9169 | 0.9146 |
+| Score heads | 0.8792 | 0.8784 | 0.8785 | 0.8799 | 0.8790 |
+| Shortlist | 0.9110 | 0.9102 | 0.9102 | 0.9101 | 0.9104 |
+| Mixture | 0.9178 | 0.9180 | 0.9183 | 0.9190 | 0.9183 |
+| Policy + consistency | 0.9123 | 0.9107 | 0.9102 | 0.9139 | 0.9118 |
+| Score heads + consistency | 0.8724 | 0.8678 | 0.8724 | 0.8722 | 0.8712 |
+| Shortlist + consistency | 0.9025 | 0.9018 | 0.9042 | 0.9035 | 0.9030 |
+| Mixture + consistency | 0.9151 | 0.9141 | 0.9151 | 0.9172 | 0.9154 |
+
+navtest, EPDMS (NAVSIM v2):
+
+| Rule | Run 1 | Run 2 | Run 3 | Run 4 | Mean |
+|---|---|---|---|---|---|
+| Policy | 0.8920 | 0.8905 | 0.8893 | 0.8937 | 0.8914 |
+| Score heads | 0.8122 | 0.8086 | 0.8125 | 0.8133 | 0.8117 |
+| Shortlist | 0.8829 | 0.8817 | 0.8822 | 0.8832 | 0.8825 |
+| Mixture | 0.8948 | 0.8933 | 0.8932 | 0.8955 | 0.8942 |
+| Policy + consistency | 0.9027 | 0.9007 | 0.9004 | 0.9042 | 0.9020 |
+| Score heads + consistency | 0.8481 | 0.8423 | 0.8473 | 0.8491 | 0.8467 |
+| Shortlist + consistency | 0.8941 | 0.8927 | 0.8952 | 0.8944 | 0.8941 |
+| Mixture + consistency | 0.9062 | 0.9050 | 0.9056 | 0.9086 | 0.9064 |
+
+navhard, two-stage EPDMS:
+
+| Rule | Run 1 | Run 2 | Run 3 | Run 4 | Mean |
+|---|---|---|---|---|---|
+| Policy | 0.365 | 0.373 | 0.367 | 0.353 | 0.365 |
+| Score heads | 0.363 | 0.354 | 0.361 | 0.363 | 0.360 |
+| Shortlist | 0.412 | 0.400 | 0.410 | 0.400 | 0.405 |
+| Mixture | 0.391 | 0.397 | 0.392 | 0.392 | 0.393 |
+| Policy + consistency | 0.393 | 0.397 | 0.394 | 0.396 | 0.395 |
+| Score heads + consistency | 0.399 | 0.385 | 0.386 | 0.390 | 0.390 |
+| Shortlist + consistency | 0.434 | 0.427 | 0.444 | 0.434 | 0.435 |
+| Mixture + consistency | 0.422 | 0.413 | 0.421 | 0.421 | 0.419 |
 
 ## Inference speed
 
