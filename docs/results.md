@@ -322,6 +322,56 @@ navhard, two-stage EPDMS:
 | Shortlist + consistency | 0.434 | 0.427 | 0.444 | 0.434 | 0.435 |
 | Mixture + consistency | 0.422 | 0.413 | 0.421 | 0.421 | 0.419 |
 
+### Synthetic scenes of navhard: shortlist against policy
+
+Scene-by-scene comparison of the policy and the shortlist (k = 256, without the consistency rule) in the first run
+(thesis, Section 6.7.4). Each scene is counted once, without the weights of the second stage.
+
+| | navhard stage one (450 real scenes) | navhard stage two (5,462 synthetic scenes) |
+|---|---|---|
+| Policy fails (≤ 0.3), shortlist succeeds (≥ 0.8) | | 114 (2.1%) |
+| Shortlist fails (≤ 0.3), policy succeeds (≥ 0.8) | | 52 (1.0%) |
+| Scenes scored 0, policy | 12.4% | 34.3% |
+| Scenes scored 0, shortlist | 9.6% | 29.6% |
+
+## Error analysis
+
+Losses of the final model by sub-score (thesis, Section 6.8). One sub-score at a time is set to its perfect value in
+every scene, with the others unchanged, and the score is recomputed. Scores are between 0 and 1.
+
+navtest, mixture (λ = 10) + consistency, first run only (the four runs lie within 0.004 on the navtest EPDMS).
+navtest EPDMS 0.9062, so 0.094 is lost, and 3.8% of the scenes score 0. "At human level" sets the sub-score to the
+human driver's value in each scene instead of to the perfect value.
+
+| Metric | Mean | Failing scenes | Gain if perfect | Gain at human level |
+|---|---|---|---|---|
+| NC | 0.982 | 1.8% | +0.012 | +0.012 |
+| DAC | 0.982 | 1.8% | +0.015 | +0.015 |
+| DDC | 0.994 | 1.0% | +0.005 | +0.004 |
+| TLC | 0.999 | 0.1% | +0.001 | +0.001 |
+| EP | 0.887 | 58.3% (partial) | +0.034 | +0.009 |
+| TTC | 0.976 | 2.4% | +0.002 | +0.002 |
+| LK | 0.954 | 4.6% | +0.005 | +0.005 |
+| HC | 0.983 | 1.7% | +0.002 | +0.000 |
+| EC | 0.916 | 8.4% | +0.008 | +0.002 |
+
+navhard, shortlist (k = 256) + consistency, mean over the four runs (SD over runs at most 0.006 for every gain).
+Two-stage EPDMS 0.435 ± 0.007, stage one 0.786, stage two 0.546. Scenes scored 0, each counted once without the
+weights of the second stage, 10.0% in stage one and 29.6% in stage two. Because the two stages are multiplied, a
+perfect stage two would raise the two-stage EPDMS to 0.786 and a perfect stage one only to 0.546.
+
+| Metric | Stage one, mean / failing | Stage two, mean / failing | Gain if perfect in both stages | Stage one only | Stage two only |
+|---|---|---|---|---|---|
+| NC | 0.952 / 4.9% | 0.862 / 11.9% | +0.073 | +0.013 | +0.054 |
+| DAC | 0.946 / 5.5% | 0.863 / 15.1% | +0.097 | +0.023 | +0.069 |
+| DDC | 0.996 / 0.8% | 0.923 / 15.3% | +0.037 | +0.001 | +0.035 |
+| TLC | 0.999 / 0.2% | 0.984 / 1.2% | +0.007 | +0.000 | +0.006 |
+| EP | 0.762 / 70.7% (partial) | 0.756 / 60.3% (partial) | +0.100 | +0.041 | +0.053 |
+| TTC | 0.948 / 5.2% | 0.845 / 13.6% | +0.005 | +0.001 | +0.004 |
+| LK | 0.941 / 5.9% | 0.543 / 49.0% | +0.030 | +0.004 | +0.026 |
+| HC | 0.966 / 3.4% | 0.959 / 5.3% | +0.005 | +0.002 | +0.002 |
+| EC | 0.769 / 23.1% | 0.783 / 26.2% | +0.028 | +0.016 | +0.012 |
+
 ## Inference speed
 
 One forward pass on one NVIDIA A100 40 GB in bfloat16, with real validation inputs (10 warm-up and 50 timed
