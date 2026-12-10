@@ -151,6 +151,47 @@ Stage two, synthetic scenes:
 |  | Mixture + consistency | 51.9 | 82.9 | 84.0 | 90.9 | 98.1 | 80.7 | 81.2 | 49.1 | 95.7 | 86.2 |
 | 4, no aux. | Shortlist + consistency | 53.3 | 86.1 | 85.3 | 91.7 | 98.4 | 73.6 | 84.7 | 53.7 | 95.4 | 78.8 |
 
+## First stage
+
+Ablations of the first stage (thesis, Sections 6.5.1 and 6.5.2), one run each, on the validation part of navtrain.
+ADE and FDE are those of the epoch with the lowest validation FDE, and the proxy is the score of the policy's most
+likely plan at its best evaluated epoch (values between 0 and 1, "–" = not evaluated). T is the label temperature.
+
+Head and training settings, with the soft cross-entropy only:
+
+| Head | Settings | ADE (m) | FDE (m) | Proxy |
+|---|---|---|---|---|
+| Linear classifier | 4 queries, T 1 | 0.986 | 2.349 | 0.651 |
+| Linear classifier | head width 1024 | 0.975 | 2.320 | – |
+| Linear classifier | dropout 0.4 | 0.980 | 2.369 | – |
+| Linear classifier | weight decay 0.1 | 0.990 | 2.361 | – |
+| Linear classifier | learning rate × 0.3 | 0.969 | 2.366 | – |
+| Linear classifier | 8 queries | 0.966 | 2.297 | – |
+| Linear classifier | T 2 | 0.942 | 2.213 | – |
+| Trajectory embedding | 4 queries, T 1 | 0.858 | 2.069 | 0.676 |
+| Trajectory embedding | T 2 | 0.861 | 2.061 | – |
+| Trajectory embedding | T 2, 8 queries | 0.845 | 2.010 | – |
+
+Losses, with the trajectory embedding head:
+
+| Losses | Settings | ADE (m) | FDE (m) | Proxy, policy | Proxy, score heads |
+|---|---|---|---|---|---|
+| Cross-entropy + expected distance | T 2, 4 queries | 0.837 | 2.014 | – | – |
+| Cross-entropy + expected distance | T 2, 8 queries | 0.829 | 1.981 | 0.692 | – |
+| Cross-entropy + expected distance | T 1, 8 queries | 0.822 | 1.971 | 0.689 | – |
+| Expected distance only | T 1, 8 queries | 0.984 | 2.452 | – | – |
+| + score losses | T 1, 8 queries | 0.821 | 1.974 | 0.699 | 0.746 |
+| + score losses + total-score loss (first stage of the final model) | T 1, 8 queries | 0.815 | 1.957 | 0.698 | 0.755 |
+| + score losses + score-aware labels | T 1, 8 queries | 0.835 | 1.983 | 0.720 | 0.749 |
+| + score losses + total-score loss + score-aware labels | T 1, 8 queries | 0.824 | 1.969 | 0.722 | 0.762 |
+| Repeat of the first stage of the final model | T 1, 8 queries | – | 1.967 | – | – |
+
+The rows starting with "+" add to cross-entropy + expected distance with T 1 and 8 queries. The score heads choose
+the candidate with the best predicted total score. The score-aware labels raise the drivable area of the
+policy's choice on the proxy from 0.817 to 0.841, at the same ego progress, 0.846 (both at epoch 12). Without the
+cross-entropy, the entropy of the policy collapses within two epochs. The repeat ran the same configuration with the
+code of the past-inputs ablation and no past inputs.
+
 ## Imitation accuracy
 
 Imitation accuracy and driving quality of models that start from the same first stage and use no auxiliary losses
