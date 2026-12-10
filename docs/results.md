@@ -199,13 +199,14 @@ Imitation accuracy and driving quality of models that start from the same first 
 measured on the validation part of navtrain; the proxy is the score of the selected plan without extended comfort and
 without the human filter (values between 0 and 1). The official scores and sub-scores are on navtest (EPDMS of NAVSIM
 v2 unless marked), navhard is the two-stage EPDMS. The second stage trained with the score losses alone does not train
-the policy, so this policy was not scored on the benchmarks.
+the policy, so its row is the policy of the first stage on the features of this stage (navhard stage one 59.1, stage
+two 38.1); its navtest sub-scores are not listed.
 
 | Stage | FDE (m) | Proxy | PDMS | EPDMS | navhard | DAC | EP | EC | Zero |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 1.96 | 0.698 | 78.8 | 76.9 | 17.0 | 86.6 | 87.0 | 80.5 | 16.9 |
 | 2, imitation | 1.84 | 0.721 | 80.4 | 78.5 | 18.9 | 87.8 | 87.3 | 81.1 | 15.3 |
-| 2, scores | 2.54 | 0.743 | – | – | – | – | – | – | – |
+| 2, scores | 2.54 | 0.743 | 82.6 | 79.7 | 23.6 | – | – | – | – |
 | 3, no aux. | 1.96 | 0.777 | 85.2 | 83.2 | 23.4 | 92.8 | 87.4 | 80.5 | 10.1 |
 
 After reinforcement learning, over the four full runs of the final pipeline (with the auxiliary losses), the validation
