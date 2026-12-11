@@ -15,6 +15,33 @@ are named after the losses that trained it. The score heads stay frozen after th
 fourth stage repeats the second stage. Each rule uses the score heads of its own start model as the scorer. The rows
 marked "no aux." belong to the pipeline trained without the auxiliary losses.
 
+## Evaluation setup
+
+Two checks behind the evaluation protocol (thesis, Section 6.1). Scores in this section are between 0 and 1.
+
+### Rule for navhard chosen on the warmup split
+
+The public `warmup_two_stage` split is a subset of navhard. It holds 8 of the 225 scene groups of navhard, with 16
+real and 204 synthetic frames. On it, the shortlist of 256 candidates with the consistency rule over 64 candidates is
+the best rule in both seeds checked, and it is also the best rule on all of navhard. Because the 8 groups are part of
+navhard, the combined navhard score of this rule was rebuilt with the official aggregation over the other 217 groups
+and compared with the score over all 225 groups. The check was run on the first two seeds of the reinforcement
+learning stage, scored with a separately trained score model that was used before the final model's own score heads.
+
+| Seed | All 225 groups | Without the 8 warmup groups (217) | Change |
+|---|---|---|---|
+| 0 | 0.4411 | 0.4407 | −0.0004 |
+| 1 | 0.4538 | 0.4512 | −0.0026 |
+
+### Standard error of the validation proxy
+
+The proxy score of a model is the mean of its per-scene scores over the 18,179 validation scenes of navtrain. Its
+standard error is the standard deviation of the per-scene scores divided by √18,179, about 0.003. Two models are
+compared on the same scenes. The difference of their scores is computed in every scene, and the standard error of the
+mean difference is the standard deviation of these per-scene differences divided by √18,179. It lies between 0.001
+and 0.003 for the ablations of the thesis, mostly 0.002, because two similar models gain and lose in mostly the same
+scenes. Both cover only the choice of scenes, not the variation between training runs.
+
 ## Final model
 
 Mean ± standard deviation of the four full runs, followed by the four runs. Selection rule on navtest: the mixture of
