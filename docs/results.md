@@ -181,38 +181,38 @@ Stage two, synthetic scenes:
 
 Ablations of the first stage (thesis, Sections 6.5.1 and 6.5.2), one run each, on the validation part of navtrain.
 ADE and FDE are those of the epoch with the lowest validation FDE, and the proxy is the score of the policy's most
-likely plan at its best evaluated epoch (values between 0 and 1, "–" = not evaluated). T is the label temperature.
+likely plan at its best evaluated epoch (values between 0 and 1, "–" = not evaluated).
 
 Head and training settings, with the soft cross-entropy only:
 
 | Head | Settings | ADE (m) | FDE (m) | Proxy |
 |---|---|---|---|---|
-| Linear classifier | 4 queries, T 1 | 0.986 | 2.349 | 0.651 |
-| Linear classifier | head width 1024 | 0.975 | 2.320 | – |
+| Linear classifier | 4 planner queries, label temperature 1 | 0.986 | 2.349 | 0.651 |
+| Linear classifier | hidden layer of 1,024 units | 0.975 | 2.320 | – |
 | Linear classifier | dropout 0.4 | 0.980 | 2.369 | – |
 | Linear classifier | weight decay 0.1 | 0.990 | 2.361 | – |
-| Linear classifier | learning rate × 0.3 | 0.969 | 2.366 | – |
-| Linear classifier | 8 queries | 0.966 | 2.297 | – |
-| Linear classifier | T 2 | 0.942 | 2.213 | – |
-| Trajectory embedding | 4 queries, T 1 | 0.858 | 2.069 | 0.676 |
-| Trajectory embedding | T 2 | 0.861 | 2.061 | – |
-| Trajectory embedding | T 2, 8 queries | 0.845 | 2.010 | – |
+| Linear classifier | learning rate 0.3 × the base rate | 0.969 | 2.366 | – |
+| Linear classifier | 8 planner queries | 0.966 | 2.297 | – |
+| Linear classifier | label temperature 2 | 0.942 | 2.213 | – |
+| Trajectory embedding | 4 planner queries, label temperature 1 | 0.858 | 2.069 | 0.676 |
+| Trajectory embedding | label temperature 2 | 0.861 | 2.061 | – |
+| Trajectory embedding | label temperature 2, 8 planner queries | 0.845 | 2.010 | – |
 
 Losses, with the trajectory embedding head:
 
 | Losses | Settings | ADE (m) | FDE (m) | Proxy, policy | Proxy, score heads |
 |---|---|---|---|---|---|
-| Cross-entropy + expected distance | T 2, 4 queries | 0.837 | 2.014 | – | – |
-| Cross-entropy + expected distance | T 2, 8 queries | 0.829 | 1.981 | 0.692 | – |
-| Cross-entropy + expected distance | T 1, 8 queries | 0.822 | 1.971 | 0.689 | – |
-| Expected distance only | T 1, 8 queries | 0.984 | 2.452 | – | – |
-| + score losses | T 1, 8 queries | 0.821 | 1.974 | 0.699 | 0.746 |
-| + score losses + total-score loss (first stage of the final model) | T 1, 8 queries | 0.815 | 1.957 | 0.698 | 0.755 |
-| + score losses + score-aware labels | T 1, 8 queries | 0.835 | 1.983 | 0.720 | 0.749 |
-| + score losses + total-score loss + score-aware labels | T 1, 8 queries | 0.824 | 1.969 | 0.722 | 0.762 |
-| Repeat of the first stage of the final model | T 1, 8 queries | – | 1.967 | – | – |
+| Cross-entropy + expected distance | label temperature 2, 4 planner queries | 0.837 | 2.014 | – | – |
+| Cross-entropy + expected distance | label temperature 2, 8 planner queries | 0.829 | 1.981 | 0.692 | – |
+| Cross-entropy + expected distance | label temperature 1, 8 planner queries | 0.822 | 1.971 | 0.689 | – |
+| Expected distance only | label temperature 1, 8 planner queries | 0.984 | 2.452 | – | – |
+| + score losses | label temperature 1, 8 planner queries | 0.821 | 1.974 | 0.699 | 0.746 |
+| + score losses + total-score loss (first stage of the final model) | label temperature 1, 8 planner queries | 0.815 | 1.957 | 0.698 | 0.755 |
+| + score losses + score-aware labels | label temperature 1, 8 planner queries | 0.835 | 1.983 | 0.720 | 0.749 |
+| + score losses + total-score loss + score-aware labels | label temperature 1, 8 planner queries | 0.824 | 1.969 | 0.722 | 0.762 |
+| Repeat of the first stage of the final model | label temperature 1, 8 planner queries | – | 1.967 | – | – |
 
-The rows starting with "+" add to cross-entropy + expected distance with T 1 and 8 queries. The score heads choose
+The rows starting with "+" add to cross-entropy + expected distance with label temperature 1 and 8 planner queries. The score heads choose
 the candidate with the best predicted total score. The score-aware labels raise the drivable area of the
 policy's choice on the proxy from 0.817 to 0.841, at the same ego progress, 0.846 (both at epoch 12). Without the
 cross-entropy, the entropy of the policy collapses within two epochs. The repeat ran the same configuration with the
@@ -258,7 +258,7 @@ auxiliary losses (a lower bound, since the decoder never saw these features).
 
 ## Reinforcement learning
 
-The reinforcement learning stage of the final model with the exact objective at β = 0.005 was trained six times from
+The reinforcement learning stage of the final model with the exact objective at KL weight β = 0.005 was trained six times from
 the same start model, the third stage of the first full run, with different seeds (thesis, Sections 6.1 and 6.6.2).
 Seed 0 is the first run of the final model. Scores are between 0 and 1, on navtest with the mixture of policy and score
 heads or with the policy alone, and on navhard with the shortlist of 256 candidates, all without the consistency rule.
@@ -288,7 +288,7 @@ loss of 0.092 on the navtest EPDMS with the mixture is 66 times the standard dev
 ### Extended comfort in the reward
 
 The reward of this stage with the extended comfort of each candidate (with respect to the plan of the previous frame)
-added at weight 2 or 4, against the first run of the final model, all trained once at β = 0.005 from the same start
+added at weight 2 or 4, against the first run of the final model, all trained once at KL weight β = 0.005 from the same start
 (thesis, Section 6.6.3). Scores between 0 and 1. The PDMS of the two variants with the consistency rule was not
 computed; the PDMS contains no extended comfort, so the rule cannot gain there.
 
@@ -350,7 +350,7 @@ navhard, two-stage EPDMS:
 
 ### Synthetic scenes of navhard: shortlist against policy
 
-Scene-by-scene comparison of the policy and the shortlist (k = 256, without the consistency rule) in the first run
+Scene-by-scene comparison of the policy and the shortlist of the 256 candidates with the highest predicted scores (without the consistency rule) in the first run
 (thesis, Section 6.7.4). Each scene is counted once, without the weights of the second stage.
 
 | | navhard stage one (450 real scenes) | navhard stage two (5,462 synthetic scenes) |
@@ -365,7 +365,7 @@ Scene-by-scene comparison of the policy and the shortlist (k = 256, without the 
 Losses of the final model by sub-score (thesis, Section 6.8). One sub-score at a time is set to its perfect value in
 every scene, with the others unchanged, and the score is recomputed. Scores are between 0 and 1.
 
-navtest, mixture (λ = 10) + consistency, first run only (the four runs lie within 0.004 on the navtest EPDMS).
+navtest, mixture with weight λ = 10 + consistency, first run only (the four runs lie within 0.004 on the navtest EPDMS).
 navtest EPDMS 0.9062, so 0.094 is lost, and 3.8% of the scenes score 0. "At human level" sets the sub-score to the
 human driver's value in each scene instead of to the perfect value.
 
@@ -381,7 +381,7 @@ human driver's value in each scene instead of to the perfect value.
 | HC | 0.983 | 1.7% | +0.002 | +0.000 |
 | EC | 0.916 | 8.4% | +0.008 | +0.002 |
 
-navhard, shortlist (k = 256) + consistency, mean over the four runs (SD over runs at most 0.006 for every gain).
+navhard, shortlist of 256 candidates + consistency, mean over the four runs (SD over runs at most 0.006 for every gain).
 Two-stage EPDMS 0.435 ± 0.007, stage one 0.786, stage two 0.546. Scenes scored 0, each counted once without the
 weights of the second stage, 10.0% in stage one and 29.6% in stage two. Because the two stages are multiplied, a
 perfect stage two would raise the two-stage EPDMS to 0.786 and a perfect stage one only to 0.546.
@@ -400,7 +400,7 @@ perfect stage two would raise the two-stage EPDMS to 0.786 and a perfect stage o
 
 ### Reactive traffic
 
-The same saved predictions of one policy, the reinforcement learning stage with β = 0.02 and the policy rule (argmax),
+The same saved predictions of one policy, the reinforcement learning stage with KL weight β = 0.02 and the policy rule (argmax),
 scored on navtest with the official non-reactive traffic and with the reactive traffic of navhard, in which the other
 road users respond to the ego vehicle (thesis, Section 6.8). All 12,146 scenes are valid in both. The reactive row is a
 diagnostic, not an official navtest score.

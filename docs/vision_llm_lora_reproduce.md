@@ -16,9 +16,9 @@ model, stage 3 at epoch 3. The commands keep the run names of the thesis (`p1d_t
 
 | Benchmark | Selection rule | Score |
 |---|---|---|
-| navtest, NAVSIM v2 EPDMS (human filter on / off) | mixture λ 10 + consistency rule n 64 | 0.906 / 0.873 |
-| navtest, NAVSIM v1 PDMS (v1 comfort) | mixture_v1 λ 10 | 0.918 |
-| navhard two-stage EPDMS | shortlist k 256 + consistency rule n 64 | 0.434 (0.435 ± 0.007 over 4 pipeline runs) |
+| navtest, NAVSIM v2 EPDMS (human filter on / off) | mixture (weight λ = 10) + consistency rule over the 64 best candidates | 0.906 / 0.873 |
+| navtest, NAVSIM v1 PDMS (v1 comfort) | mixture (weight λ = 10), scored with the v1 comfort term | 0.918 |
+| navhard two-stage EPDMS | shortlist of the 256 best candidates + consistency rule over the 64 best candidates | 0.434 (0.435 ± 0.007 over 4 pipeline runs) |
 
 The trained weights are on Hugging Face: [BiroAd/trajectory-aware-vlm](https://huggingface.co/BiroAd/trajectory-aware-vlm).
 It holds `final_policy/stage4_rl_policy.ckpt` and `scorer/stage3_scorer.ckpt`, each with its `code/hydra/overrides.yaml`.
