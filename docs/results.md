@@ -25,8 +25,7 @@ The public `warmup_two_stage` split is a subset of navhard. It holds 8 of the 22
 real and 204 synthetic frames. On it, the shortlist of 256 candidates with the consistency rule over 64 candidates is
 the best rule in both seeds checked, and it is also the best rule on all of navhard. Because the 8 groups are part of
 navhard, the combined navhard score of this rule was rebuilt with the official aggregation over the other 217 groups
-and compared with the score over all 225 groups. The check was run on the first two seeds of the reinforcement
-learning stage, scored with a separately trained score model that was used before the final model's own score heads.
+and compared with the score over all 225 groups.
 
 | Seed | All 225 groups | Without the 8 warmup groups (217) | Change |
 |---|---|---|---|
