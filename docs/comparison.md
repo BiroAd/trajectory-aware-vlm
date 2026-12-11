@@ -1,7 +1,7 @@
 # Comparison with published methods
 
 The complete comparison tables of the thesis (Chapter 6). The thesis keeps a shorter version of the PDMS and navhard
-tables, and this page lists every method. All values are in percent, and the best value of each column is in bold,
+tables, and this page lists every method. All values are in percent, higher is better (↑), and the best value of each column is in bold,
 without the reference rows. The rows of this work are the final model as the mean of four full runs and the best run
 of the final recipe.
 
@@ -23,7 +23,7 @@ example AutoVLA, Qwen-Drive-1.0, DriveVLA-W0, Epona and Drive-JEPA. They stay in
 of their approach. ChainFlow-VLA reports one model trained on navtrain and one trained on the larger trainval split, and
 the second is listed in the last group. DrivingGPT is left out, since its PDMS is reported on navmini.
 
-| Method | NC | DAC | TTC | Comf. | EP | PDMS |
+| Method | NC ↑ | DAC ↑ | TTC ↑ | Comf. ↑ | EP ↑ | PDMS ↑ |
 |---|---|---|---|---|---|---|
 | **Reference** | | | | | | |
 | Human driver | 100 | 100 | 100 | 99.9 | 87.5 | 94.8 |
@@ -93,7 +93,7 @@ MomADv2. AUGUstus reports the score with and without the filter for itself, Tran
 driver: 94.5 and 90.3, as here), so these three methods appear in both blocks, each with the value of its convention.
 Metis is left out although DriveTTO lists it (89.5), since its own table gives the human driver 90.3 (old convention).
 
-| Method | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC | EPDMS |
+| Method | NC ↑ | DAC ↑ | DDC ↑ | TLC ↑ | EP ↑ | TTC ↑ | LK ↑ | HC ↑ | EC ↑ | EPDMS ↑ |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Devkit 2.2, human filter in the score** | | | | | | | | | | |
 | *Human driver* | 100 | 100 | 99.8 | 100 | 87.4 | 100 | 100 | 98.1 | 90.1 | 94.5 |
@@ -135,7 +135,7 @@ Stage 1 contains the real scenes and stage 2 the synthetic scenes, and the EPDMS
 method. Values marked with † are taken from the papers of DrivoR, TOAD and DriveZero, all other values from the public
 leaderboard (accessed 29 November 2026), whose entries were all submitted after the fix of the human filter.
 
-| Method | Stage | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC | EPDMS |
+| Method | Stage | NC ↑ | DAC ↑ | DDC ↑ | TLC ↑ | EP ↑ | TTC ↑ | LK ↑ | HC ↑ | EC ↑ | EPDMS ↑ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **Baselines** | | | | | | | | | | | |
 | Constant velocity | 1 | 88.9 | 42.9 | 70.7 | 99.3 | 77.5 | 87.3 | 78.7 | 97.1 | 60.4 |  |

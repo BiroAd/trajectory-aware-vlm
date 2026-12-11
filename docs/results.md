@@ -7,7 +7,8 @@ human filter, which equals devkit 2.2 (see the thesis, Section 6.1).
 
 Abbreviations: NC no at-fault collision, DAC drivable area compliance, DDC driving direction compliance, TLC traffic
 light compliance, EP ego progress, TTC time to collision, LK lane keeping, HC history comfort, EC extended comfort,
-C the comfort term of NAVSIM v1. Zero is the share of scenes scored zero.
+C the comfort term of NAVSIM v1. Zero is the share of scenes scored zero. In the tables, ↑ marks the metrics for which a higher value is better and ↓ those for which a lower
+value is better.
 
 How to read the variant tables. From the second stage on, every value is the mean of the four full runs of the
 pipeline. The first stage, the imitation-only model and the human driver are single runs. The rows of the second stage
@@ -51,12 +52,12 @@ candidates with the consistency rule.
 
 | Metric | Mean ± SD | Run 1 | Run 2 | Run 3 | Run 4 |
 |---|---|---|---|---|---|
-| NC | 98.1 ± 0.1 | 98.2 | 98.0 | 98.1 | 98.2 |
-| DAC | 98.6 ± 0.1 | 98.5 | 98.6 | 98.5 | 98.6 |
-| TTC | 97.5 ± 0.1 | 97.5 | 97.5 | 97.5 | 97.4 |
-| EP | 89.0 ± 0.1 | 88.9 | 89.0 | 89.1 | 89.0 |
-| C (v1 comfort) | 99.1 ± 0.1 | 99.1 | 98.9 | 99.0 | 99.1 |
-| PDMS | 91.8 ± 0.1 | 91.8 | 91.8 | 91.8 | 91.9 |
+| NC ↑ | 98.1 ± 0.1 | 98.2 | 98.0 | 98.1 | 98.2 |
+| DAC ↑ | 98.6 ± 0.1 | 98.5 | 98.6 | 98.5 | 98.6 |
+| TTC ↑ | 97.5 ± 0.1 | 97.5 | 97.5 | 97.5 | 97.4 |
+| EP ↑ | 89.0 ± 0.1 | 88.9 | 89.0 | 89.1 | 89.0 |
+| C (v1 comfort) ↑ | 99.1 ± 0.1 | 99.1 | 98.9 | 99.0 | 99.1 |
+| PDMS ↑ | 91.8 ± 0.1 | 91.8 | 91.8 | 91.8 | 91.9 |
 
 The logged human trajectory, scored with this pipeline: NC 100.0, DAC 100.0, TTC 100.0, EP 87.4, C 99.6, PDMS 94.7
 (94.8 in the NAVSIM paper, which is used in the comparison with published methods).
@@ -65,17 +66,17 @@ The logged human trajectory, scored with this pipeline: NC 100.0, DAC 100.0, TTC
 
 | Metric | navtest | Human driver | navhard stage 1 | navhard stage 2 |
 |---|---|---|---|---|
-| NC | 98.1 ± 0.1 | 100.0 | 95.2 ± 0.2 | 86.2 ± 0.6 |
-| DAC | 98.3 ± 0.1 | 100.0 | 94.6 ± 0.2 | 86.3 ± 0.8 |
-| DDC | 99.4 ± 0.0 | 99.8 | 99.6 ± 0.2 | 92.3 ± 0.6 |
-| TLC | 99.9 ± 0.0 | 100.0 | 99.8 ± 0.2 | 98.3 ± 0.1 |
-| EP | 88.8 ± 0.1 | 87.4 | 76.2 ± 0.6 | 75.6 ± 0.5 |
-| TTC | 97.5 ± 0.1 | 100.0 | 94.8 ± 0.4 | 84.5 ± 0.8 |
-| LK | 95.4 ± 0.1 | 100.0 | 94.1 ± 0.3 | 54.3 ± 1.3 |
-| HC | 98.2 ± 0.0 | 98.1 | 96.6 ± 0.2 | 95.9 ± 0.7 |
-| EC | 91.3 ± 0.4 | 90.1 | 76.9 ± 1.1 | 78.2 ± 1.8 |
-| Score | 90.6 ± 0.2 | 94.5 | 78.6 ± 0.5 | 54.6 ± 0.6 |
-| Combined navhard EPDMS | | | 43.5 ± 0.7 | |
+| NC ↑ | 98.1 ± 0.1 | 100.0 | 95.2 ± 0.2 | 86.2 ± 0.6 |
+| DAC ↑ | 98.3 ± 0.1 | 100.0 | 94.6 ± 0.2 | 86.3 ± 0.8 |
+| DDC ↑ | 99.4 ± 0.0 | 99.8 | 99.6 ± 0.2 | 92.3 ± 0.6 |
+| TLC ↑ | 99.9 ± 0.0 | 100.0 | 99.8 ± 0.2 | 98.3 ± 0.1 |
+| EP ↑ | 88.8 ± 0.1 | 87.4 | 76.2 ± 0.6 | 75.6 ± 0.5 |
+| TTC ↑ | 97.5 ± 0.1 | 100.0 | 94.8 ± 0.4 | 84.5 ± 0.8 |
+| LK ↑ | 95.4 ± 0.1 | 100.0 | 94.1 ± 0.3 | 54.3 ± 1.3 |
+| HC ↑ | 98.2 ± 0.0 | 98.1 | 96.6 ± 0.2 | 95.9 ± 0.7 |
+| EC ↑ | 91.3 ± 0.4 | 90.1 | 76.9 ± 1.1 | 78.2 ± 1.8 |
+| Score ↑ | 90.6 ± 0.2 | 94.5 | 78.6 ± 0.5 | 54.6 ± 0.6 |
+| Combined navhard EPDMS ↑ | | | 43.5 ± 0.7 | |
 
 With the human filter left out of the score, as in devkit 2.0 to 2.1.2, the navtest EPDMS of the final model is
 87.3 ± 0.2 and that of the human driver 90.3. The human driver reaches 100.0 on LK and TLC only because the filter
@@ -88,7 +89,7 @@ waives the scenes it fails; without the filter it scores 87.4 and 97.4.
 For the PDMS, the score heads and the rules based on them combine the predicted sub-scores with the weights of the
 PDMS instead of those of the EPDMS. The PDMS has no extended comfort, so the final rule on this score is the mixture.
 
-| Stage | Rule | PDMS | NC | DAC | TTC | EP | C | Zero |
+| Stage | Rule | PDMS ↑ | NC ↑ | DAC ↑ | TTC ↑ | EP ↑ | C ↑ | Zero ↓ |
 |---|---|---|---|---|---|---|---|---|
 | Human | Logged | 94.7 | 100.0 | 100.0 | 100.0 | 87.4 | 99.6 | 0.0 |
 | 1 | Policy | 78.8 | 96.1 | 86.6 | 95.0 | 87.0 | 99.8 | 16.2 |
@@ -110,7 +111,7 @@ PDMS instead of those of the EPDMS. The PDMS has no extended comfort, so the fin
 
 ### navtest, EPDMS (NAVSIM v2)
 
-| Stage | Rule | EPDMS | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC | Zero |
+| Stage | Rule | EPDMS ↑ | NC ↑ | DAC ↑ | DDC ↑ | TLC ↑ | EP ↑ | TTC ↑ | LK ↑ | HC ↑ | EC ↑ | Zero ↓ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Human | Logged | 94.5 | 100.0 | 100.0 | 99.8 | 100.0 | 87.4 | 100.0 | 100.0 | 98.1 | 90.1 | 0.0 |
 | 1 | Policy | 76.9 | 96.1 | 86.6 | 97.2 | 99.7 | 87.0 | 95.0 | 93.3 | 98.3 | 80.5 | 16.9 |
@@ -137,7 +138,7 @@ since the synthetic scenes have no logged future.
 
 Stage one, real scenes:
 
-| Stage | Rule | Combined EPDMS | Stage-1 score | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC |
+| Stage | Rule | Combined EPDMS ↑ | Stage-1 score ↑ | NC ↑ | DAC ↑ | DDC ↑ | TLC ↑ | EP ↑ | TTC ↑ | LK ↑ | HC ↑ | EC ↑ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Policy | 17.0 | 54.4 | 94.2 | 66.2 | 94.4 | 99.6 | 83.4 | 91.8 | 87.1 | 97.6 | 71.6 |
 |  | Score heads | 26.4 | 63.7 | 97.7 | 87.6 | 98.9 | 100.0 | 64.8 | 96.9 | 90.7 | 95.1 | 9.8 |
@@ -158,7 +159,7 @@ Stage one, real scenes:
 
 Stage two, synthetic scenes:
 
-| Stage | Rule | Stage-2 score | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC |
+| Stage | Rule | Stage-2 score ↑ | NC ↑ | DAC ↑ | DDC ↑ | TLC ↑ | EP ↑ | TTC ↑ | LK ↑ | HC ↑ | EC ↑ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Policy | 30.2 | 75.1 | 57.3 | 76.7 | 97.9 | 84.1 | 73.7 | 45.2 | 95.7 | 66.6 |
 |  | Score heads | 40.4 | 87.6 | 73.8 | 89.1 | 98.6 | 66.9 | 85.8 | 50.5 | 94.9 | 13.2 |
@@ -185,7 +186,7 @@ likely plan at its best evaluated epoch (values between 0 and 1, "–" = not eva
 
 Head and training settings, with the soft cross-entropy only:
 
-| Head | Settings | ADE (m) | FDE (m) | Proxy |
+| Head | Settings | ADE (m) ↓ | FDE (m) ↓ | Proxy ↑ |
 |---|---|---|---|---|
 | Linear classifier | 4 planner queries, label temperature 1 | 0.986 | 2.349 | 0.651 |
 | Linear classifier | hidden layer of 1,024 units | 0.975 | 2.320 | – |
@@ -200,7 +201,7 @@ Head and training settings, with the soft cross-entropy only:
 
 Losses, with the trajectory embedding head:
 
-| Losses | Settings | ADE (m) | FDE (m) | Proxy, policy | Proxy, score heads |
+| Losses | Settings | ADE (m) ↓ | FDE (m) ↓ | Proxy, policy ↑ | Proxy, score heads ↑ |
 |---|---|---|---|---|---|
 | Cross-entropy + expected distance | label temperature 2, 4 planner queries | 0.837 | 2.014 | – | – |
 | Cross-entropy + expected distance | label temperature 2, 8 planner queries | 0.829 | 1.981 | 0.692 | – |
@@ -228,7 +229,7 @@ v2 unless marked), navhard is the two-stage EPDMS. The second stage trained with
 the policy, so its row is the policy of the first stage on the features of this stage (navhard stage one 59.1, stage
 two 38.1); its navtest sub-scores are not listed.
 
-| Stage | FDE (m) | Proxy | PDMS | EPDMS | navhard | DAC | EP | EC | Zero |
+| Stage | FDE (m) ↓ | Proxy ↑ | PDMS ↑ | EPDMS ↑ | navhard ↑ | DAC ↑ | EP ↑ | EC ↑ | Zero ↓ |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 1.96 | 0.698 | 78.8 | 76.9 | 17.0 | 86.6 | 87.0 | 80.5 | 16.9 |
 | 2, imitation | 1.84 | 0.721 | 80.4 | 78.5 | 18.9 | 87.8 | 87.3 | 81.1 | 15.3 |
@@ -246,15 +247,15 @@ auxiliary losses (a lower bound, since the decoder never saw these features).
 
 | Metric | Own backbone | After RL | Without auxiliary losses |
 |---|---|---|---|
-| Mean IoU of the semantic map | 0.228 | 0.196 | 0.108 |
-| IoU of the drivable area | 0.841 | 0.791 | 0.552 |
-| Accuracy of the lane direction | 0.865 | 0.821 | 0.513 |
-| IoU of road | 0.676 | 0.635 | 0.453 |
-| IoU of walkway | 0.459 | 0.374 | 0.141 |
-| IoU of lane centerline | 0.050 | 0.037 | 0.007 |
-| IoU of static objects | 0.000 | 0.000 | 0.000 |
-| IoU of vehicles | 0.184 | 0.131 | 0.041 |
-| IoU of pedestrians | 0.002 | 0.001 | 0.005 |
+| Mean IoU of the semantic map ↑ | 0.228 | 0.196 | 0.108 |
+| IoU of the drivable area ↑ | 0.841 | 0.791 | 0.552 |
+| Accuracy of the lane direction ↑ | 0.865 | 0.821 | 0.513 |
+| IoU of road ↑ | 0.676 | 0.635 | 0.453 |
+| IoU of walkway ↑ | 0.459 | 0.374 | 0.141 |
+| IoU of lane centerline ↑ | 0.050 | 0.037 | 0.007 |
+| IoU of static objects ↑ | 0.000 | 0.000 | 0.000 |
+| IoU of vehicles ↑ | 0.184 | 0.131 | 0.041 |
+| IoU of pedestrians ↑ | 0.002 | 0.001 | 0.005 |
 
 ## Reinforcement learning
 
@@ -265,17 +266,17 @@ heads or with the policy alone, and on navhard with the shortlist of 256 candida
 
 | Metric | Seed 0 | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Seed 5 | Mean ± SD | Range |
 |---|---|---|---|---|---|---|---|---|
-| navtest PDMS, mixture | 0.9178 | 0.9171 | 0.9165 | 0.9151 | 0.9177 | 0.9171 | 0.9169 ± 0.0010 | 0.9151–0.9178 |
-| navtest EPDMS, mixture | 0.8948 | 0.8945 | 0.8916 | 0.8925 | 0.8951 | 0.8943 | 0.8938 ± 0.0014 | 0.8916–0.8951 |
-| navtest EPDMS, policy | 0.8920 | 0.8925 | 0.8886 | 0.8916 | 0.8931 | 0.8934 | 0.8918 ± 0.0017 | 0.8886–0.8934 |
-| navhard EPDMS, shortlist | 0.412 | 0.420 | 0.417 | 0.410 | 0.397 | 0.404 | 0.410 ± 0.009 | 0.397–0.420 |
+| navtest PDMS, mixture ↑ | 0.9178 | 0.9171 | 0.9165 | 0.9151 | 0.9177 | 0.9171 | 0.9169 ± 0.0010 | 0.9151–0.9178 |
+| navtest EPDMS, mixture ↑ | 0.8948 | 0.8945 | 0.8916 | 0.8925 | 0.8951 | 0.8943 | 0.8938 ± 0.0014 | 0.8916–0.8951 |
+| navtest EPDMS, policy ↑ | 0.8920 | 0.8925 | 0.8886 | 0.8916 | 0.8931 | 0.8934 | 0.8918 ± 0.0017 | 0.8886–0.8934 |
+| navhard EPDMS, shortlist ↑ | 0.412 | 0.420 | 0.417 | 0.410 | 0.397 | 0.404 | 0.410 ± 0.009 | 0.397–0.420 |
 
 The two variants of GRPO were trained once each, from the same start model with seed 0 and otherwise the same recipe,
 with 32 sampled candidates per scene. Dr. GRPO does not divide the advantages by the standard deviation of the rewards
 in the group. KL is the divergence from the start model in nats, and the proxy is the validation score of the selected
 plan (0.789 for the start model).
 
-| Objective | KL | Proxy | navtest PDMS, mixture | navtest EPDMS, mixture | navtest EPDMS, policy | navhard EPDMS, shortlist |
+| Objective | KL | Proxy ↑ | navtest PDMS, mixture ↑ | navtest EPDMS, mixture ↑ | navtest EPDMS, policy ↑ | navhard EPDMS, shortlist ↑ |
 |---|---|---|---|---|---|---|
 | Exact (seed 0) | 3.06 | 0.855 | 0.9178 | 0.8948 | 0.8920 | 0.412 |
 | Dr. GRPO | 2.87 | 0.858 | 0.9159 | 0.8939 | 0.8924 | 0.393 |
@@ -292,7 +293,7 @@ added at weight 2 or 4, against the first run of the final model, all trained on
 (thesis, Section 6.6.3). Scores between 0 and 1. The PDMS of the two variants with the consistency rule was not
 computed; the PDMS contains no extended comfort, so the rule cannot gain there.
 
-| Reward | Rule | navtest PDMS | navtest EPDMS | EC | EP | navhard EPDMS |
+| Reward | Rule | navtest PDMS ↑ | navtest EPDMS ↑ | EC ↑ | EP ↑ | navhard EPDMS ↑ |
 |---|---|---|---|---|---|---|
 | Without EC | Policy | 0.9143 | 0.8920 | 0.780 | 0.892 | 0.365 |
 | EC, weight 2 | Policy | 0.9095 | 0.8943 | 0.851 | 0.879 | 0.376 |
@@ -405,7 +406,7 @@ scored on navtest with the official non-reactive traffic and with the reactive t
 road users respond to the ego vehicle (thesis, Section 6.8). All 12,146 scenes are valid in both. The reactive row is a
 diagnostic, not an official navtest score.
 
-| Traffic | navtest EPDMS | NC | DAC | DDC | TLC | EP | TTC | LK | HC | EC | Scenes scored 0 |
+| Traffic | navtest EPDMS ↑ | NC ↑ | DAC ↑ | DDC ↑ | TLC ↑ | EP ↑ | TTC ↑ | LK ↑ | HC ↑ | EC ↑ | Scenes scored 0 ↓ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Non-reactive (official) | 0.8950 | 0.9814 | 0.9795 | 0.9925 | 0.9988 | 0.8891 | 0.9756 | 0.9565 | 0.9831 | 0.8208 | 4.07% |
 | Reactive | 0.8926 | 0.9778 | 0.9795 | 0.9925 | 0.9988 | 0.8916 | 0.9769 | 0.9565 | 0.9831 | 0.8208 | 4.45% |
@@ -415,7 +416,7 @@ diagnostic, not an official navtest score.
 One forward pass on one NVIDIA A100 40 GB in bfloat16, with real validation inputs (10 warm-up and 50 timed
 iterations).
 
-| Batch size | Latency per batch | Scenes per second | Peak memory |
+| Batch size | Latency per batch ↓ | Scenes per second | Peak memory |
 |---|---|---|---|
 | 1 | 175 ms | 5.7 | 9.2 GB |
 | 2 | 178 ms | 11.2 | 9.2 GB |
