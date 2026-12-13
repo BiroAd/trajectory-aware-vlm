@@ -638,6 +638,15 @@ python scripts/visualization/make_readme_gifs.py --sensor-path $OPENSCENE_DATA_R
 python scripts/visualization/plot_architecture.py --out-dir $E/thesis_figures/architecture
 ```
 
+**Targets of the auxiliary decoder** (thesis Section 4.5, one navtrain scene; needs the navtrain sensor blobs, and
+with `--cache-dir` the scene is kept so re-plotting needs neither the sensors nor the map):
+
+```bash
+PYTHONPATH=scripts/visualization python scripts/visualization/plot_aux_targets.py \
+    --sensor-path <navtrain sensor blobs> --tokens bc1209666a485012 \
+    --out-dir $E/thesis_figures/aux_targets --cache-dir $E/thesis_figures/aux_targets/scene_cache
+```
+
 **Trajectory figures:**
 
 ```bash
