@@ -26,8 +26,9 @@ plan close to the plan of the previous frame.
 
 Consecutive navtest frames (0.5 s apart) of four drives, with the plan (red), the 64 candidates the consistency rule
 chooses from (purple) and the logged human trajectory (dashed). The car follows the recorded drive, so the speed shown is
-the human's. The drives are success cases chosen by fixed rules, in which every plan scores at least 0.8
-([`assets/readme/index.md`](assets/readme/index.md)).
+the human's. The drives illustrate typical situations and are chosen by fixed rules among drives in which every plan
+scores at least 0.8, so they show success cases ([`assets/readme/index.md`](assets/readme/index.md)). Failure cases are
+discussed in Chapter 6 of the thesis.
 
 ## Contents
 
