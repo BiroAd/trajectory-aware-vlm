@@ -9,7 +9,9 @@ command and Hydra flag that sets these values is in the [reproduction guide](vis
 |---|---|
 | Model | [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B), about 4 billion parameters, frozen |
 | Precision | weights in bfloat16, training in bfloat16 mixed precision |
-| Vision encoder | Vision Transformer, patch size 16 px, followed by a 2 × 2 merger (one token per 32 × 32 px) |
+| Vision encoder | Vision Transformer with 24 layers of width 1024, patch size 16 px, followed by a 2 × 2 merger (one token per 32 × 32 px) |
+| Merger | layer normalisation of each patch, the 4 patches of a 2 × 2 group concatenated (4096), linear 4096 → 4096, GELU, linear 4096 → 2560 |
+| Image tokens | 208 (two camera strips of 96 tokens, front zoom of 16) |
 | Language model | 32 layers (8 full softmax attention, 24 Gated DeltaNet), hidden size 2560 |
 | Positions | multimodal rotary position embedding of Qwen2-VL; effective only in the full-attention layers |
 | Attention kernel | PyTorch scaled dot-product attention |
@@ -34,15 +36,24 @@ parameters.
 |---|---|---|
 | Planner queries | collect the information for the plan from the language model | 8 queries |
 | Query fusion | merges the 8 query outputs into one scene vector | linear projection, RMSNorm, GELU; vector of size 1024 |
-| Trajectory embedding | turns each candidate trajectory into a vector | 6 Fourier frequencies, vector of size 512 |
+| Trajectory embedding | turns each candidate trajectory into a vector | 6 Fourier frequencies, MLP with hidden size 256, vector of size 512, RMSNorm without gain |
 | Policy head | gives the probability of each candidate | one logit per candidate, bounded by 30 tanh(z / 30) and multiplied by a learned scale in [e⁻², e²] (the temperature) |
 | Score heads | predict the PDM sub-scores of each candidate | one head for each of the 8 sub-scores |
 | Ego-state encoder | turns the velocity and the acceleration into tokens | scales of 15 m/s and 2 m/s², 4 Fourier frequencies |
-| Auxiliary decoder | predicts bird's-eye-view maps during training | 160 × 128 grid with cells of 0.5 m |
+| Auxiliary decoder | predicts bird's-eye-view maps during training | width 256, 2 layers, 8 heads, 20 × 16 queries of 4 m upsampled to a 160 × 128 grid with cells of 0.5 m, 36 lane direction bins |
 
 The planner queries, query fusion, policy head, score heads and ego-state encoder have about 27.5 million parameters
 together, of which 4.3 million belong to the score heads. The auxiliary decoder adds about 3.4 million parameters, used
 only during training.
+
+## Labels and selection rules
+
+| Setting | Value |
+|---|---|
+| Soft labels | softmax(−d / T) over the codebook, temperature T = 1, heading weight w_ψ = 2.5 in the distance d |
+| Mixture rule | log π + λ log (predicted total score), λ = 10 |
+| Shortlist rule | the 256 candidates with the highest predicted total score, then the policy's choice among them |
+| Consistency rule | the first of the 64 best candidates of the base rule that passes the two-frame extended comfort check against the plan chosen 0.5 s earlier |
 
 ## Training stages
 
