@@ -48,11 +48,16 @@ the human's. The drives are success cases chosen by fixed rules, in which every 
 </p>
 
 The three front cameras and the three rear cameras are joined into two image strips, plus a zoomed crop of the road
-ahead, which gives 208 visual tokens. Together with the ego state, the navigation command and four learned planner
+ahead, which gives 208 visual tokens. Together with the ego state, the navigation command and eight learned planner
 queries, they form one prompt for the language model. The hidden states of the planner queries feed two kinds of heads
-over the trajectory vocabulary. The policy head gives a probability to every candidate, and the score heads predict its
-eight driving sub-scores. During training, an auxiliary decoder reconstructs bird's-eye-view semantics, the drivable area
-and the lane direction from the image tokens.
+over the 16,384 candidates of the GTRS trajectory vocabulary. The policy head gives a probability to every candidate, and
+the score heads predict its eight driving sub-scores. A selection rule combines the two and outputs one candidate as the
+plan. During training, an auxiliary decoder reconstructs bird's-eye-view semantics, the drivable area and the lane
+direction from the image tokens.
+
+In the figure, the blue modules are taken over from Qwen3.5-4B and stay frozen, with LoRA adapters in the vision encoder
+and the language model. The green modules are added in this work and trained from scratch, and the dashed purple decoder
+is used only during training.
 
 The model is trained in four stages.
 
