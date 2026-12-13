@@ -235,9 +235,12 @@ two 38.1); its navtest sub-scores are not listed.
 | 2, imitation | 1.84 | 0.721 | 80.4 | 78.5 | 18.9 | 87.8 | 87.3 | 81.1 | 15.3 |
 | 2, scores | 2.54 | 0.743 | 82.6 | 79.7 | 23.6 | – | – | – | – |
 | 3, no aux. | 1.96 | 0.777 | 85.2 | 83.2 | 23.4 | 92.8 | 87.4 | 80.5 | 10.1 |
+| 4, no aux. | 2.71 | 0.840 | 90.2 | 87.8 | 35.9 | 97.2 | 89.3 | 77.5 | 5.5 |
 
-After reinforcement learning, over the four full runs of the final pipeline (with the auxiliary losses), the validation
-FDE of the policy rises from 1.97 to 2.81 ± 0.12 m, while the proxy score of its choice rises from 0.789 to 0.857.
+The last row is the third-stage policy after reinforcement learning (β = 0.005, epoch 1): its FDE rises from 1.96 to
+2.71 m while every driving score rises. Over the four full runs of the final pipeline (with the auxiliary losses), the
+validation FDE of the policy rises in the same way, from 1.97 to 2.81 ± 0.12 m, while the proxy score of its choice
+rises from 0.789 to 0.857.
 
 ## Auxiliary decoder
 
