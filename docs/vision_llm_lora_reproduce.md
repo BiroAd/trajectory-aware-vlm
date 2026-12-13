@@ -632,6 +632,12 @@ python scripts/visualization/make_readme_gifs.py --sensor-path $OPENSCENE_DATA_R
     --out-dir assets/readme   # --window 16 --min-score 0.8 --frame-ms 500 --seed 0
 ```
 
+**Architecture figure** (Figure 4.1 of the thesis, block diagram, needs no data):
+
+```bash
+python scripts/visualization/plot_architecture.py --out-dir $E/thesis_figures/architecture
+```
+
 **Trajectory figures:**
 
 ```bash
