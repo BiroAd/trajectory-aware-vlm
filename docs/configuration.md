@@ -64,7 +64,7 @@ The loss weights refer to the total loss of the thesis (Formula 4.11).
 | 1. Head training | heads, planner queries, ego-state encoder | λ_soft = λ_ed = 1, λ_score = λ_total = 1, plain soft labels | validation FDE (epoch 10 kept) | up to 20 |
 | 2. LoRA training | stage-1 modules, LoRA of the language model and the vision encoder, auxiliary decoder (about 98.3 million parameters) | λ_score = λ_total = 5, λ_bev = λ_da = 3, λ_lh = 1, imitation off | proxy score of the score heads' best candidate | up to 10, early stopping |
 | 3. Policy training | projection, biases and scale of the policy head (about 0.5 million parameters) | λ_soft = λ_ed = 1, score-aware labels | proxy score of the policy's choice | 4 |
-| 4. Reinforcement learning | LoRA, planner queries, ego-state encoder, policy layers (about 90.6 million parameters) | exact expected reward, β = 0.005 (also 0.02, 0.05 tested) | proxy score of the policy's choice within the shortlist | 2 |
+| 4. Reinforcement learning | LoRA, planner queries, ego-state encoder, query fusion, trajectory embeddings, policy head; not the score heads (about 90.6 million parameters) | exact expected reward, β = 0.005 (also 0.02, 0.05 tested) | proxy score of the policy's choice within the shortlist | 2 |
 
 The auxiliary loss weights of stage 2 were set from the gradient norms on the adapters at the start of the stage, so that
 the auxiliary maps and the score losses push the vision adapters with about the same strength. In stage 4 the reference
@@ -94,6 +94,9 @@ Learning-rate multipliers of the parameter groups, relative to the base learning
 | LoRA of the language model | – | 0.20 | – | 0.20 |
 | LoRA of the vision encoder | – | 0.10 | – | 0.10 |
 | Auxiliary decoder | – | 1.0 | – | – |
+
+In stage 3 only the projection, the biases and the scale of the policy head are trained. In stage 4 the score heads
+belong to the first group but receive no gradient.
 
 ## Compute
 

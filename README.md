@@ -67,7 +67,7 @@ The model is trained in four stages.
 | 1. Head training | heads, planner queries, ego-state encoder (frozen backbone) | imitation and score losses |
 | 2. LoRA training | + LoRA of the language model and the vision encoder, auxiliary decoder | score and auxiliary losses |
 | 3. Policy training | policy head on the frozen stage-2 features | score-aware imitation |
-| 4. Reinforcement learning | LoRA, planner queries, ego-state encoder, policy layers | exact expected score with a KL penalty |
+| 4. Reinforcement learning | LoRA, planner queries, ego-state encoder, query fusion, trajectory embeddings, policy head | exact expected score with a KL penalty |
 
 ## Results
 
