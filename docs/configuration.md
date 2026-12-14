@@ -95,8 +95,8 @@ Learning-rate multipliers of the parameter groups, relative to the base learning
 | LoRA of the vision encoder | – | 0.10 | – | 0.10 |
 | Auxiliary decoder | – | 1.0 | – | – |
 
-In stage 3 only the projection, the biases and the scale of the policy head are trained. In stage 4 the score heads
-belong to the first group but receive no gradient.
+In stage 3 only the projection, the biases and the scale of the policy head are trained, and in stage 4 the score
+heads receive no gradient. In stage 1 the output normalisation gain of the ego-state encoder keeps 0.12.
 
 ## Compute
 
