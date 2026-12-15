@@ -96,7 +96,8 @@ Learning-rate multipliers of the parameter groups, relative to the base learning
 | Auxiliary decoder | – | 1.0 | – | – |
 
 In stage 3 only the projection, the biases and the scale of the policy head are trained, and in stage 4 the score
-heads receive no gradient. In stage 1 the output normalisation gain of the ego-state encoder keeps 0.12.
+heads receive no gradient. In stage 1 the output normalisation gain of the ego-state encoder keeps 0.12. A dash marks a group that is not
+trained in that stage.
 
 ## Compute
 
