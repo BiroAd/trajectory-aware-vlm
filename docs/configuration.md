@@ -67,7 +67,11 @@ The loss weights refer to the total loss of the thesis (Formula 4.11).
 | 4. Reinforcement learning | LoRA, planner queries, ego-state encoder, query fusion, trajectory embeddings, policy head; not the score heads (about 90.6 million parameters) | exact expected reward, β = 0.005 (also 0.02, 0.05 tested) | proxy score of the policy's choice within the shortlist | 2 |
 
 The auxiliary loss weights of stage 2 were set from the gradient norms on the adapters at the start of the stage, so that
-the auxiliary maps and the score losses push the vision adapters with about the same strength. In stage 4 the reference
+the auxiliary maps and the score losses push the vision adapters with about the same strength. Measured over 40
+training batches at the start of stage 2, the gradient norm of the unweighted soft cross-entropy is 44.7 on the
+language-model adapters and 61.7 on the vision adapters, against 2.30 and 3.76 for the sub-score loss and 3.19 and 4.67
+for the total-score loss, so at equal weights the imitation loss pushes the adapters 13 to 19 times harder than one
+score term. In stage 4 the reference
 policy is the stage-3 policy; its outputs are computed once for all training scenes and stored. The extended-comfort
 variant adds the comfort with respect to the previous plan to the reward with a weight of 2 or 4. Both GRPO variants
 sample groups of G = 32 candidates per scene.

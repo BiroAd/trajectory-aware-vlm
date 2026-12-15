@@ -242,6 +242,9 @@ The last row is the third-stage policy after reinforcement learning (β = 0.005,
 validation FDE of the policy rises in the same way, from 1.97 to 2.81 ± 0.12 m, while the proxy score of its choice
 rises from 0.789 to 0.857.
 
+The imitation-only second stage (row "2, imitation") was trained for all 10 epochs. Its proxy peaked at epoch 7
+(0.721), and epochs 8 and 9 stayed within its standard error, so the row shows epoch 7.
+
 ## Auxiliary decoder
 
 Quality of the maps of the frozen auxiliary decoder of the second stage on 3,000 validation scenes, read from its own
@@ -311,7 +314,9 @@ Every selection rule of the final model in each of the four full runs (thesis, S
 choose from the same predictions of that run. The score heads are those of the second stage of each run. Scores are
 between 0 and 1. In every run, the mixture is the best rule on the PDMS, the mixture with the consistency rule on the
 navtest EPDMS, and the shortlist with the consistency rule on navhard, and the consistency rule raises every base rule
-on the navtest EPDMS and on navhard and lowers it on the PDMS.
+on the navtest EPDMS and on navhard and lowers it on the PDMS. Within one run, two rules are compared scene by scene on
+the same 12,146 navtest scenes. In the first run, the standard error of these paired differences on the navtest EPDMS
+lies between 0.0005 and 0.0016 for the rules compared, about 0.001, far below the differences between the rules.
 
 navtest, PDMS (NAVSIM v1):
 
