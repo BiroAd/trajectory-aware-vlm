@@ -288,8 +288,12 @@ plan (0.789 for the start model).
 | Dr. GRPO | 2.87 | 0.858 | 0.9159 | 0.8939 | 0.8924 | 0.393 |
 | GRPO | 12.73 | 0.762 | 0.8609 | 0.8026 | 0.7750 | 0.349 |
 
-Every navtest score of Dr. GRPO lies inside the range of the six runs of the exact objective, and its navhard score
-just below it. The policy of standard GRPO scores zero in 15.6% of the navtest scenes, against 3.9% for Dr. GRPO. Its
+Dr. GRPO is compared with the mean of the six runs of the exact objective. It differs by −0.0010 on the navtest PDMS,
++0.0001 and +0.0005 on the navtest EPDMS with the mixture and with the policy, and −0.017 on navhard. Divided by the
+standard error of the difference between one run and the mean of six, SD · √(1 + 1/6), this gives t = −0.92, 0.07, 0.28
+and −1.86, all below 2.57, the 97.5% quantile of the t-distribution with 5 degrees of freedom, so no difference is
+detected (computed from the unrounded per-seed scores above). Its navtest scores lie inside the range of the six runs,
+and its navhard score just below it. The policy of standard GRPO scores zero in 15.6% of the navtest scenes, against 3.9% for Dr. GRPO. Its
 loss of 0.092 on the navtest EPDMS with the mixture is 66 times the standard deviation of the six runs.
 
 ### Extended comfort in the reward
