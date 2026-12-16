@@ -267,8 +267,9 @@ auxiliary losses (a lower bound, since the decoder never saw these features).
 
 The reinforcement learning stage of the final model with the exact objective at KL weight β = 0.005 was trained six times from
 the same start model, the third stage of the first full run, with different seeds (thesis, Sections 6.1 and 6.6.2).
-Seed 0 is the first run of the final model. Scores are between 0 and 1, on navtest with the mixture of policy and score
-heads or with the policy alone, and on navhard with the shortlist of 256 candidates, all without the consistency rule.
+Seed 0 is the first run of the final model. Scores are between 0 and 1, with the rule named in each row: the mixture of
+policy and score heads, the policy alone, the policy with the consistency rule over 64 candidates, or the shortlist of
+256 candidates.
 
 | Metric | Seed 0 | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Seed 5 | Mean ± SD | Range |
 |---|---|---|---|---|---|---|---|---|
@@ -276,6 +277,21 @@ heads or with the policy alone, and on navhard with the shortlist of 256 candida
 | navtest EPDMS, mixture ↑ | 0.8948 | 0.8945 | 0.8916 | 0.8925 | 0.8951 | 0.8943 | 0.8938 ± 0.0014 | 0.8916–0.8951 |
 | navtest EPDMS, policy ↑ | 0.8920 | 0.8925 | 0.8886 | 0.8916 | 0.8931 | 0.8934 | 0.8918 ± 0.0017 | 0.8886–0.8934 |
 | navhard EPDMS, shortlist ↑ | 0.412 | 0.420 | 0.417 | 0.410 | 0.397 | 0.404 | 0.410 ± 0.009 | 0.397–0.420 |
+| navtest PDMS, policy ↑ | 0.9143 | 0.9142 | 0.9131 | 0.9140 | 0.9141 | 0.9150 | 0.9141 ± 0.0006 | 0.9131–0.9150 |
+| navtest EPDMS, policy + consistency ↑ | 0.9027 | 0.9026 | 0.8994 | 0.9028 | 0.9029 | 0.9025 | 0.9022 ± 0.0014 | 0.8994–0.9029 |
+| navtest EC, policy ↑ | 0.780 | 0.779 | 0.763 | 0.786 | 0.787 | 0.787 | 0.780 ± 0.009 | 0.763–0.787 |
+| navhard EPDMS, policy ↑ | 0.365 | 0.378 | 0.375 | 0.368 | 0.383 | 0.355 | 0.371 ± 0.010 | 0.355–0.383 |
+| navhard EPDMS, policy + consistency ↑ | 0.393 | 0.410 | 0.411 | 0.401 | 0.410 | 0.385 | 0.402 ± 0.011 | 0.385–0.411 |
+
+Variants of this stage that were trained once, the other KL weights and extended comfort in the reward, start from the
+same third-stage model as these runs, so the thesis compares them with the standard deviation of these six runs
+(Section 6.1). A difference of two single runs counts if it exceeds 2.57 · SD · √2, where 2.57 is the 97.5% quantile of
+the t-distribution with 5 degrees of freedom. Computed from the unrounded per-seed scores, this gives 0.0036 on the
+navtest PDMS with the mixture and 0.0022 with the policy, 0.0063 on the navtest EPDMS with the policy and
+0.0049 with the policy and the consistency rule, 0.033 on the navtest EC of the policy, and 0.031, 0.037
+and 0.039 on navhard with the shortlist, the policy, and the policy with the consistency rule. Every verdict of the
+thesis on the KL weight and on extended comfort in the reward is the same with these thresholds as with the pooled
+threshold of Formula 6.1.
 
 The two variants of GRPO were trained once each, from the same start model with seed 0 and otherwise the same recipe,
 with 32 sampled candidates per scene. Dr. GRPO does not divide the advantages by the standard deviation of the rewards
@@ -321,6 +337,11 @@ navtest EPDMS, and the shortlist with the consistency rule on navhard, and the c
 on the navtest EPDMS and on navhard and lowers it on the PDMS. Within one run, two rules are compared scene by scene on
 the same 12,146 navtest scenes. In the first run, the standard error of these paired differences on the navtest EPDMS
 lies between 0.0005 and 0.0016 for the rules compared, about 0.001, far below the differences between the rules.
+On navhard, no per-scene standard error was computed, and two rules are compared through their paired differences
+over the four runs, like the seed pairs (t-distribution with 3 degrees of freedom, 3.18 standard errors). The
+consistency rule gains 0.026 to 0.031 over every base rule (t = 7.2 to 12.3), the shortlist gains 0.041 over the policy
+(t = 8.6), and the shortlist with the consistency rule gains 0.016 over the mixture with it (t = 6.1). The shortlist
+without the consistency rule leads the mixture by 0.013 in every run, but with t = 3.0 just below 3.18.
 
 navtest, PDMS (NAVSIM v1):
 
