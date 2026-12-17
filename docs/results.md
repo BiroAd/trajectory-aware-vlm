@@ -444,6 +444,10 @@ diagnostic, not an official navtest score.
 | Non-reactive (official) | 0.8950 | 0.9814 | 0.9795 | 0.9925 | 0.9988 | 0.8891 | 0.9756 | 0.9565 | 0.9831 | 0.8208 | 4.07% |
 | Reactive | 0.8926 | 0.9778 | 0.9795 | 0.9925 | 0.9988 | 0.8916 | 0.9769 | 0.9565 | 0.9831 | 0.8208 | 4.45% |
 
+Both rows score the same predictions, so the two are compared scene by scene. The paired difference of the navtest
+EPDMS over the 12,146 scenes is −0.0025 ± 0.0015 (mean ± standard error), below 1.96 standard errors. 11% of the scenes
+change, 847 for the better and 527 for the worse.
+
 ## Inference speed
 
 One forward pass on one NVIDIA A100 40 GB in bfloat16, with real validation inputs (10 warm-up and 50 timed
