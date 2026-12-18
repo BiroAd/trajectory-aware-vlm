@@ -638,6 +638,14 @@ python scripts/visualization/make_readme_gifs.py --sensor-path $OPENSCENE_DATA_R
 python scripts/visualization/plot_architecture.py --out-dir $E/thesis_figures/architecture
 ```
 
+**Trajectory vocabulary** (Figure 2.1 of the thesis) and **structure of the auxiliary decoder** (Figure 4.2). Neither
+needs the dataset, the vocabulary is read from the committed codebook:
+
+```bash
+python scripts/visualization/plot_vocabulary.py --out-dir $E/thesis_figures/vocabulary
+python scripts/visualization/plot_aux_decoder.py --out-dir $E/thesis_figures/aux_decoder
+```
+
 **Targets of the auxiliary decoder** (thesis Section 4.5, one navtrain scene; needs the navtrain sensor blobs, and
 with `--cache-dir` the scene is kept so re-plotting needs neither the sensors nor the map):
 
